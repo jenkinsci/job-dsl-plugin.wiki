@@ -29,8 +29,9 @@ freeStyleJob(String name) { // since 1.30
     keepDependencies(boolean keep = true)
     label(String label)
     lockableResources(String resources, Closure lockableResourcesClosure) // since 1.25
-    logRotator(int daysToKeep = -1, int numToKeep = -1, int artifactDaysToKeep = -1,
-               int artifactNumToKeep = -1)
+    logRotator(int daysToKeep = -1, int numToKeep = -1,
+               int artifactDaysToKeep = -1, int artifactNumToKeep = -1)
+    logRotator(Closure logRotatorClosure) // since 1.25
     notifications(Closure notificationClosure) // since 1.26
     priority(int value)
     quietPeriod(int seconds = 5)
@@ -40,6 +41,7 @@ freeStyleJob(String name) { // since 1.30
         permission(String permission, String user)
         permission(Permissions perm, String user) // deprecated since 1.31
         permissionAll(String user)
+        blocksInheritance(boolean blocksInheritance = true) // since 1.35 
     }
     parameters {
         booleanParam(String parameterName, boolean defaultValue = false,
@@ -123,7 +125,6 @@ freeStyleJob(String name) { // since 1.30
         timestamps()
         toolenv(String... tools)
         xvfb(String installation, Closure xvfbClosure = null) // since 1.31
-        xvnc(boolean takeScreenshot) // deprecated
         xvnc(Closure xvncClosure = null) // since 1.26
     }
     properties { // since 1.33
@@ -186,6 +187,7 @@ freeStyleJob(String name) { // since 1.30
         resolveArtifacts(Closure repositoryConnectorClosure) // since 1.29
         sbt(String sbtName = null, String actions = null, String sbtFlags = null,
             String jvmFlags = null, String subdirPath = null, Closure configure = null)
+        setBuildResult(String result) // since 1.35
         shell(String command)
         systemGroovyCommand(String command, Closure systemGroovyClosure = null)
         systemGroovyScriptFile(String fileName, Closure systemGroovyClosure = null)
@@ -194,6 +196,7 @@ freeStyleJob(String name) { // since 1.30
         vSphereRevertToSnapshot(String server, String vm, String snapshot)
     }
     publishers {
+        aggregateBuildFlowTests() // since 1.35
         aggregateDownstreamTestResults(String jobs = null,
                                        boolean includeFailedBuilds = false) // since 1.19
         allowBrokenBuildClaiming()
@@ -203,9 +206,6 @@ freeStyleJob(String name) { // since 1.30
                          boolean latestOnlyBoolean = false)
         archiveArtifacts(Closure archiveArtifactsClosure) // since 1.20
         archiveJavadoc(Closure javadocClosure) // since 1.19
-        archiveJunit(String glob, boolean retainLongStdout,
-                     boolean allowClaimingOfFailedTests = false,
-                     boolean publishTestAttachments = false) // deprecated
         archiveJunit(String glob, Closure junitClosure = null) // since 1.26
         archiveXunit(Closure xunitClosure) // since 1.24
         associatedFiles(String files = null) // since 1.20
@@ -241,6 +241,7 @@ freeStyleJob(String name) { // since 1.30
         hipChat(Closure hipChatClosure = null) // since 1.33
         irc(Closure ircClosure)
         jacocoCodeCoverage(Closure jacocoClosure)
+        joinTrigger(Closure joinTriggerClosure) // since 1.35
         jshint(String pattern, Closure staticAnalysisClosure = null)
         mailer(String recipients, Boolean dontNotifyEveryUnstableBuild = false,
                Boolean sendToIndividuals = false)
@@ -345,7 +346,9 @@ mavenJob(String name) { // since 1.30
     runHeadless(boolean shouldRunHeadless)
     preBuildSteps(Closure stepsClosure)
     postBuildSteps(Closure stepsClosure)
+    postBuildSteps(String threshold, Closure stepsClosure) // since 1.35
     providedSettings(String mavenSettingsName) // since 1.25
+    disableDownstreamTrigger(boolean value = true) // since 1.35
     wrappers {
         mavenRelease(Closure mavenReleaseClosure = null) // since 1.25
     }
@@ -472,11 +475,34 @@ blockOnDownstreamProjects()
 Blocks the build of a project when one ore more upstream (blockOnUpstreamProjects()) or a downstream projects (blockOnDownstreamProjects()) are running. (Available since 1.16)
 
 ### Build History
+
 ```groovy
-logRotator(int daysToKeepInt = -1, int numToKeepInt = -1, int artifactDaysToKeepInt = -1, int artifactNumToKeepInt = -1)
+job {
+    logRotator(int daysToKeep = -1, int numToKeep = -1,
+               int artifactDaysToKeep = -1, int artifactNumToKeep = -1)
+    logRotator { // since 1.35
+        daysToKeep(int daysToKeep)
+        numToKeep(int numToKeep)
+        artifactDaysToKeep(int artifactDaysToKeep)
+        artifactNumToKeep(int artifactNumToKeep)
+    }
+}
 ```
 
 Sets up the number of builds to keep.
+
+```groovy
+job('example-1') {
+    logRotator(30, -1, 1, -1)
+}
+
+job('example-2') {
+    logRotator {
+        numToKeep(5)
+        artifactNumToKeep(1)
+    }
+}
+```
 
 ### Execute concurrent builds
 ```groovy
@@ -579,6 +605,7 @@ job {
         permission(String permission, String user)
         permissionAll(String user)
         permission(Permissions perm, String user) // deprecated since 1.31
+        blocksInheritance(boolean blocksInheritance = true) // since 1.35 
     }
 }
 ```
@@ -605,10 +632,12 @@ job('example-2') {
     }
 }
 
-// add all permissions for user joe
+// add all permissions for user joe, blocking inheritance of the global
+// authorization matrix
 job('example-3') {
     authorization {
         permissionAll('joe')
+        blocksInheritance()
     }
 }
 ```
@@ -845,25 +874,54 @@ mavenJob {
 }
 ```
 
-Specifiy this to run the build in headless mode if desktop access is not required. Headless mode is not enabled by default.
+Specify this to run the build in headless mode if desktop access is not required. Headless mode is not enabled by default.
+
+### Disable Downstream Triggering
+
+```groovy
+mavenJob {
+    disableDownstreamTrigger(boolean disableDownstreamTrigger = true)
+}
+```
+
+Disables automatic downstream build triggering. Downstream build triggering is enabled by default.
+
+```groovy
+mavenJob('example') {
+    disableDownstreamTrigger()
+}
+```
+
+(since 1.35)
 
 ### Maven Pre and Post Build Steps
 
 ```groovy
 mavenJob {
-    preBuildSteps(Closure mavenPreBuildClosure)
-    postBuildSteps(Closure mavenPostBuildClosure)
+    preBuildSteps(Closure stepsClosure)
+    postBuildSteps(Closure stepsClosure)
+    postBuildSteps(String thresholdName, Closure stepsClosure) // since 1.35
 }
 ```
 
-For Maven jobs, you can also run arbitrary build steps before and after the Maven execution. Note that this can only be used with Maven jobs.
+For Maven jobs, you can also run arbitrary build steps before and after the Maven execution. Note that this can only be
+used with Maven jobs. You can also also specify a threshold for the build result when to run the postBuildSteps.
+The thresholdName can be one of three values: `'SUCCESS'`, `'UNSTABLE'` or `'FAILURE'`. The default value is
+`'FAILURE'`, i.e. always run the post build steps.
 
 ```groovy
-mavenJob('example') {
+mavenJob('example-1') {
   preBuildSteps {
     shell("echo 'run before Maven'")
   }
   postBuildSteps {
+    shell("echo 'run after Maven'")
+  }
+}
+
+mavenJob('example-2') {
+  // run post build steps only when the build succeeds
+  postBuildSteps('SUCCESS') {
     shell("echo 'run after Maven'")
   }
 }
@@ -1029,6 +1087,8 @@ job {
             ignoreNotifyCommit(boolean value = true) // since 1.33
             browser { // since 1.26
                 stash(String url) // URL to the Stash repository, optional
+                gitblit(String url, String projectName) // since 1.35
+                gitLab(String url, String version)      // since 1.35
             }
             strategy { // since 1.30
                 inverse()
@@ -1447,7 +1507,6 @@ gerrit {
         draftPublished()  // since 1.26
         patchsetCreated() // since 1.26
         refUpdated()      // since 1.26
-        // free form listing of event names is deprecated since 1.26
     }
     project(String projectName, List<String> branches)    // can be called multiple times
     project(String projectName, String branches)          // can be called multiple times
@@ -1462,8 +1521,6 @@ gerrit {
 
 Polls Gerrit for changes. This DSL method works slightly differently by exposing most of its functionality in its own
 block. This is accommodating how the plugin can be pointed to multiple projects and trigger on many events.
-
-The usage "short names" in the event closure is deprecated since 1.26.
 
 Requires the [Gerrit Trigger Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Gerrit+Trigger).
 
@@ -1484,7 +1541,7 @@ gerrit {
 ### Github Pull Request Trigger
 
 ```groovy
-job('example') {
+job {
     triggers {
         pullRequest {
             admin(String admin)
@@ -1493,13 +1550,14 @@ job('example') {
             userWhitelist(Iterable<String> users)
             orgWhitelist(String organization)
             orgWhitelist(Iterable<String> organizations)
-            cron(String cron)                                 // defaults to 'H/5 * * * *'
+            cron(String cron)                           // defaults to 'H/5 * * * *'
             triggerPhrase(String triggerPhrase)
-            onlyTriggerPhrase(boolean value = true)            // defaults to false
+            onlyTriggerPhrase(boolean value = true)           // defaults to false
             useGitHubHooks(boolean useGithubHooks = true)     // defaults to false
             permitAll(boolean permitAll = true)               // defaults to false
             autoCloseFailedPullRequests(boolean value = true) // defaults to false
             commentFilePath(String commentFilePath)           // since 1.31
+            allowMembersOfWhitelistedOrgsAsAdmin(boolean value = true) // since 1.35
         }
     }
 }
@@ -1532,6 +1590,7 @@ job('example') {
             useGitHubHooks()
             permitAll()
             autoCloseFailedPullRequests()
+            allowMembersOfWhitelistedOrgsAsAdmin()
         }
     }
 }
@@ -1916,7 +1975,6 @@ job {
 ```groovy
 job {
     wrappers {
-        xvnc(boolean takeScreenshot) // deprecated
         xvnc { // since 1.26
             takeScreenshot(boolean taskScreenshot = true) // defaults to false
             useXauthority(boolean useXauthority = true)   // defaults to true
@@ -1963,10 +2021,14 @@ Downloads the specified tools, if needed, and puts the path to each of them in t
 job {
     wrappers {
         configFiles {
-            file(String fileName) {                   // can be called multiple times
-                targetLocation(String targetLocation) // optional
-                variable(String variable)             // optional
+            file(String fileName) {
+                targetLocation(String targetLocation)       // optional
+                variable(String variable)                   // optional
             }
+            custom(String fileName,
+                   Closure configFileClosure = null)        // since 1.35
+            mavenSettings(String fileName,
+                          Closure configFileClosure = null) // since 1.35
         }
     }
 }
@@ -1975,12 +2037,17 @@ job {
 Makes an existing custom config file available to builds. Requires
 the [Config File Provider Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Config+File+Provider+Plugin).
 
+`file` is an alias for `custom`.
+
 ```groovy
 job('example') {
     wrappers {
         configFiles {
             file('myCustomConfigFile') {
                 variable('CONFIG_FILE')
+            }
+            mavenSettings('myJenkinsSettingsFile') {
+                targetLocation('settings.xml')
             }
         }
     }
@@ -2873,6 +2940,32 @@ job('example') {
 
 (Since 1.25)
 
+### Set the Build Result
+
+```groovy
+job {
+    steps {
+        setBuildResult(String result)
+    }
+}
+```
+
+Set the build status. Possible values are `'SUCCESS'`, `'UNSTABLE'`, `'FAILURE'`, `'ABORTED'`, `'CYCLE'`.
+
+You can only worsen the current build status, not improve it.
+
+Requires the [Fail The Build Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Fail+The+Build+Plugin).
+
+```groovy
+job('example') {
+    steps {
+        setBuildResult('UNSTABLE')
+    }
+}
+```
+
+(since 1.35)
+
 ### Job DSL
 
 ```groovy
@@ -2884,6 +2977,7 @@ job {
             boolean ignoreExisting = false)
         dsl {
             removeAction(String removeAction)
+            removeViewAction(String removeViewAction)     // since 1.35
             external(String... dslFileNames)
             external(Iterable<String> dslFileNames)
             text(String dslSpecification)
@@ -2896,8 +2990,9 @@ job {
 
 Allows the programmatic creation of jobs, folders and views using the Job DSL.
 
-Valid values for `removeAction` are `'IGNORE'` (default), `'DISABLE'` and `'DELETE'`. Valid values for `lookupStrategy`
-are `'JENKINS_ROOT'` (default) and ` 'SEED_JOB'`.
+Valid values for `removeAction` are `'IGNORE'` (default), `'DISABLE'` and `'DELETE'`. Valid values for
+`removeViewAction` are `'IGNORE'` (default) and `'DELETE'`. Valid values for `lookupStrategy` are `'JENKINS_ROOT'`
+(default) and `'SEED_JOB'`.
 
 ```groovy
 job('example-1') {
@@ -3365,152 +3460,188 @@ job {
 
 (since 1.31)
 
-# [Parameterized Trigger as Build Step](https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Trigger+Plugin)
+# Parameterized Trigger
 
 ```groovy
-downstreamParameterized(Closure downstreamClosure) {
-    trigger(String projects, String condition = 'SUCCESS', boolean triggerWithNoParameters = false, Map<String, String> blockingThresholds = [:], Closure downstreamTriggerClosure = null) {
-        currentBuild() // Current build parameters
-        propertiesFile(String propFile) // Parameters from properties file
-        gitRevision(boolean combineQueuedCommits = false) // Pass-through Git commit that was built
-        predefinedProp(String key, String value) // Predefined properties
-        predefinedProps(Map<String, String> predefinedPropsMap)
-        predefinedProps(String predefinedProps) // Newline separated
-        matrixSubset(String groovyFilter) // Restrict matrix execution to a subset
-        subversionRevision() // Subversion Revision
-        sameNode() //Run the next job on the same node
-        nodeLabel(String paramName, String nodeLabel) // Limit to node label selection, since 1.26
+job {
+    steps {
+        downstreamParameterized { // since 1.20
+            trigger(String projects, String condition,
+                    boolean triggerWithNoParameters,
+                    Map<String, String> blockingThresholds) {
+                currentBuild()
+                propertiesFile(String file, boolean failOnMissing = false)
+                gitRevision(boolean combineQueuedCommits = false)
+                predefinedProp(String key, String value)
+                predefinedProps(Map<String, String> predefinedPropsMap)
+                predefinedProps(String predefinedProps) // newline separated
+                matrixSubset(String groovyFilter)
+                subversionRevision(boolean includeUpstreamParameters = false)
+                sameNode()
+                nodeLabel(String paramName, String nodeLabel) // since 1.26
+            }
+            trigger(String projects, Closure downstreamTriggerClosure = null)
+            trigger(String projects, String condition,
+                    Closure downstreamTriggerClosure = null)
+            trigger(String projects, String condition,
+                    boolean triggerWithNoParameters,
+                    Closure downstreamTriggerClosure = null)
+        }
+    }
+    publishers {
+        downstreamParameterized(Closure downstreamClosure)
     }
 }
 ```
 
-Supports <a href="https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Trigger+Plugin">the Parameterized Trigger plugin</a>. The plugin is configured by adding triggers
-to other projects, multiple triggers can be specified. The projects arg is a comma separated list of downstream projects. The condition arg is one of these
-possible values: SUCCESS, UNSTABLE, UNSTABLE_OR_BETTER, UNSTABLE_OR_WORSE, FAILED.  The methods inside the downstreamTriggerClosure are optional, though it
-makes the most sense to call at least one.  Each one is relatively self documenting, mapping directly to what is seen in the UI. The predefinedProp and
-predefinedProps methods are used to accumulate properties, meaning that they can be called multiple times to build a superset of properties.
+Allows to trigger new parameterized builds. Requires the
+[Parameterized Trigger Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Trigger+Plugin).
 
-In addition to the above (which is common to both the build step and publisher use cases of the Parameterized Trigger plugin), there is the blockingThresholds map argument to the trigger. This is optional, and if given, the build will block until the child build has completed. Then the build status will be updated depending on the blockingThresholds, which are the following:
+Multiple triggers can be specified by calling `trigger` multiple times.
 
-* buildStepFailure
-* failure
-* unstable
+The `projects` argument is a comma separated list of downstream projects.
 
-These can each be set to any of the allowed build statuses ('SUCCESS', 'UNSTABLE', or 'FAILURE'). The parent build's status will be set to failure (or unstable, if that's configured) if the child build's status is equal to or worse than the configured status, while the buildStepFailure threshold allows you to set the parent build's status but continue to further steps as if it hadn't failed.
+The `condition` argument must be one of these values: `'SUCCESS'` (default), `'UNSTABLE'`, `'UNSTABLE_OR_BETTER'`,
+`'UNSTABLE_OR_WORSE'`, `'FAILED'` or `'ALWAYS'`. The argument is ignored when configuring a build step, but should be
+set to `'ALWAYS'`.
+
+The `predefinedProp` and `predefinedProps` methods are used to accumulate properties, meaning that they can be called
+multiple times to build a superset of properties.
+
+The `blockingThresholds` argument can only be used when configuring a build step. Valid keys for the map are
+`buildStepFailure`, `failure` and `unstable`. The values can be set to either `'SUCCESS'`, `'UNSTABLE'`  or `'FAILURE'`.
 
 The `nodeLabel` parameter type requires the
 [NodeLabel Parameter Plugin](https://wiki.jenkins-ci.org/display/JENKINS/NodeLabel+Parameter+Plugin).
 
-Examples:
 ```groovy
-steps {
-    downstreamParameterized {
-        trigger('Project1, Project2', 'UNSTABLE_OR_BETTER', true,
-                    ["buildStepFailure": "FAILURE",
-                            "failure": "FAILURE",
-                            "unstable": "UNSTABLE"]) {
-            currentBuild() // Current build parameters
-            propertiesFile('dir/my.properties') // Parameters from properties file
-            gitRevision(false) // Pass-through Git commit that was built
-            predefinedProp('key1', 'value1') // Predefined properties
-            predefinedProps([key2: 'value2', key3: 'value3'])
-            predefinedProps('key4=value4\nkey5=value5') // Newline separated
-            matrixSubset('label=="${TARGET}"') // Restrict matrix execution to a subset
-            subversionRevision() // Subversion Revision
-            nodeLabel('label', 'linux') // Limit to node label selection
+job('example-1') {
+    steps {
+        downstreamParameterized {
+            trigger('Project1, Project2', 'ALWAYS', true,
+                    [buildStepFailure: 'FAILURE',
+                     failure         : 'FAILURE',
+                     unstable        : 'UNSTABLE']) {
+                predefinedProp('key1', 'value1')
+                predefinedProps([key2: 'value2', key3: 'value3'])
+                predefinedProps('key4=value4\nkey5=value5')
+            }
+            trigger('Project2') {
+                currentBuild()
+            }
         }
-        trigger('Project2') {
-            currentBuild()
+    }
+}
+
+job('example-2') {
+    publishers {
+        downstreamParameterized {
+            trigger('Project1, Project2', 'UNSTABLE_OR_BETTER') {
+                currentBuild()
+            }
+        }
+    }
+}
+```
+
+### Conditional Build Steps
+
+```groovy
+job {
+    steps {
+        conditionalSteps {
+            condition {                      // only one condition is allowed
+                alwaysRun()                  // run no matter what
+                neverRun()                   // never run
+                booleanCondition(String token)
+                stringsMatch(String arg1, String arg2, boolean ignoreCase)
+                cause(String buildCause, boolean exclusiveCondition)
+                expression(String expression, String label)
+                time(int earliestHour, int earliestMinute, int latestHour,
+                     int latestMinute, boolean useBuildTime)
+                status(String worstResult, String bestResult)
+                shell(String command)                           // since 1.23
+                batch(String command)                           // since 1.23
+                fileExists(String file, BaseDir baseDir)        // since 1.23
+                not(Closure condition)                          // since 1.23
+                and(Closure... conditions)                      // since 1.23
+                or(Closure... conditions)                       // since 1.23
+            }
+            runner(String runner)
+            steps(Closure stepClosure) // one or more build steps, since 1.35
+            // using build steps directly is deprecated since 1.35
+        }
+    }
+}
+```
+
+Wraps any number of other build steps, controlling their execution based on a defined condition. Requires the
+[Conditional BuildStep Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Conditional+BuildStep+Plugin). See the
+[Run Condition Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin) for details on the run
+conditions - note that not all run conditions supported by the Run Condition Plugin are supported here yet.
+
+The values for `worstResult` and `bestResult` can be any of the following strings: `'SUCCESS'`, `'UNSTABLE'`,
+`'FAILURE'`, `'NOT_BUILT'`, or `'ABORTED'`. The runner can be any one of `'Fail'`, `'Unstable'`, `'RunUnstable'`,
+`'Run'`, `'DontRun'`. Valid values for `baseDir` are `BaseDir.JENKINS_HOME`, `BaseDir.ARTIFACTS_DIR` and
+`BaseDir.WORKSPACE`.
+
+```groovy
+job('example-1') {
+    steps {
+        conditionalSteps {
+            condition {
+                stringsMatch('${SOME_PARAMETER}', 'pants', false)
+            }
+            runner('Fail')
+            steps {
+                shell("echo 'just one step'")
+            }
+        }
+    }
+}
+
+job('example-2') {
+    steps {
+        conditionalSteps {
+            condition {
+                time(9, 0, 13, 0, false)
+            }
+            runner('Unstable')
+            steps {
+                shell("echo 'a first step'")
+                ant('build') {
+                    target('test')
+                }
+            }
+        }
+    }
+}
+
+job('example-3') {
+    steps {
+        conditionalSteps {
+            condition {
+                and {
+                    status('ABORTED', 'FAILURE')
+                } {
+                    not {
+                       fileExists('script.sh', BaseDir.WORKSPACE)
+                    }
+                }
+            }
+            runner('Unstable')
+            steps {
+                shell("echo 'a first step'")
+                ant('build') {
+                    target('test')
+                }
+            }
         }
     }
 }
 ```
 
 (since 1.20)
-
-### [Conditional BuildStep Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Conditional+BuildStep+Plugin)
-
-```groovy
-conditionalSteps {
-    condition {
-        // Only one condition is allowed.
-        alwaysRun() // Run no matter what
-        neverRun() // Never run
-        booleanCondition(String token) // Run if the token evaluates to true.
-        stringsMatch(String arg1, String arg2, boolean ignoreCase) // Run if the two strings match
-        cause(String buildCause, boolean exclusiveCondition) // Run if the build cause matches the given string
-        expression(String expression, String label) // Run if the regular expression matches the label
-        time(int earliestHour, int earliestMinute, int latestHour, int latestMinute,
-             boolean useBuildTime) // Run if the current (or build) time is between the given dates.
-        status(String worstResult, String bestResult) // Run if worstResult <= (current build status) <= bestResult
-        shell(String command) // Run if shell script succeeds (Since 1.23)
-        batch(String command) // Run if batch script succeeds (Since 1.23)
-        fileExists(String file, BaseDir baseDir) // Run if file exists relative to baseDir. BaseDir can be one of JENKINS_HOME, ARTIFACTS_DIR and WORKSPACE (Since 1.23)
-        not(Closure condition) // Run if the condition is not satisfied (Since 1.23)
-        and(Closure... conditions) // Run if all conditions are satisfied (Since 1.23)
-        or(Closure... conditions) // Run if any condition is satisfied (Since 1.23)
-    }
-    runner(String runner) // How to evaluate the results of a failure in the conditional step
-    (one or more build steps)
-}
-```
-
-See the [Run Condition Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin) for details on the run conditions - note that not all run conditions supported by the Run Condition Plugin are supported here yet.
-
-The worstResult and bestResult for status can be any of the following strings:
-"SUCCESS", "UNSTABLE", "FAILURE",  "NOT_BUILT", or "ABORTED".
-The runner can be any one of "Fail", "Unstable", "RunUnstable", "Run", "DontRun".
-
-Examples:
-```groovy
-steps {
-    conditionalSteps {
-        condition {
-            stringsMatch('${SOME_PARAMETER}', 'pants', false)
-        }
-        runner("Fail")
-        shell("echo 'just one step'")
-    }
-}
-```
-
-```groovy
-steps {
-    conditionalSteps {
-        condition {
-            time(9, 0, 13, 0, false)
-        }
-        runner("Unstable")
-        shell("echo 'a first step'")
-        ant('build') {
-            target 'test'
-        }
-    }
-}
-```
-
-```groovy
-steps {
-    conditionalSteps {
-        condition {
-            and {
-                status('ABORTED', 'FAILURE')
-            } {
-                not {
-                   fileExists('script.sh', BaseDir.WORKSPACE)
-                }
-            }
-        }
-        runner("Unstable")
-        shell("echo 'a first step'")
-        ant('build') {
-            target 'test'
-        }
-    }
-}
-```
-
-(Since 1.20)
 
 ### Repository Connector
 
@@ -3804,9 +3935,6 @@ publishers {
 ```groovy
 job {
     publishers {
-        archiveJunit(String glob, boolean retainLongStdout,
-                     boolean allowClaimingOfFailedTests = false,
-                     boolean publishTestAttachments = false) // deprecated
         archiveJunit(String glob) { // since 1.26
             retainLongStdout(boolean retain = true) // options, defaults to false
             testDataPublishers {
@@ -3890,21 +4018,20 @@ job('example') {
 job {
     publishers {
         publishHtml {
-            report(String reportDir) {                    // since 1.28
+            report(String reportDir) {                          // since 1.28
                 reportName(String reportName)
-                reportFiles(String reportFiles)           // defaults to 'index.html' if omitted
-                allowMissing(boolean allowMissing = true) // defaults to false if omitted
-                keepAll(boolean keepAll = true)           // defaults to false if omitted
+                reportFiles(String reportFiles)   // defaults to 'index.html'
+                allowMissing(boolean allow = true)       // defaults to false
+                keepAll(boolean keepAll = true)          // defaults to false
+                alwaysLinkToLastBuild(boolean value = true)     // since 1.35
             }
-            report(String reportDir, String reportName, String reportFiles = 'index.html',
-                   Boolean keepAll = false) // deprecated since 1.28
-            report(Map args) // deprecated since 1.28, same names as the method above
         }
     }
 }
 ```
 
-Allows HTML reports to be archived. The report method can be called multiple times to add more reports.
+Allows HTML reports to be archived. The report method can be called multiple times to add more reports. Requires the
+[HTML Publisher Plugin](https://wiki.jenkins-ci.org/display/JENKINS/HTML+Publisher+Plugin).
 
 ```groovy
 job('example') {
@@ -3917,6 +4044,7 @@ job('example') {
                 reportName('Gradle Tests')
                 keepAll()
                 allowMissing()
+                alwaysLinkToLastBuild()
             }
         }
     }
@@ -4039,54 +4167,6 @@ downstream(String projectName, String thresholdName = 'SUCCESS')
 
 Specifies a downstream job. The second arg, thresholdName, can be one of three values: 'SUCCESS', 'UNSTABLE' or 'FAILURE'.
 
-### Extended Downstream
-```groovy
-downstreamParameterized(Closure downstreamClosure) {
-    trigger(String projects, String condition = 'SUCCESS', boolean triggerWithNoParameters = false, Closure downstreamTriggerClosure = null) {
-        currentBuild() // Current build parameters
-        propertiesFile(String propFile) // Parameters from properties file
-        gitRevision(boolean combineQueuedCommits = false) // Pass-through Git commit that was built
-        predefinedProp(String key, String value) // Predefined properties
-        predefinedProps(Map<String, String> predefinedPropsMap)
-        predefinedProps(String predefinedProps) // Newline separated
-        matrixSubset(String groovyFilter) // Restrict matrix execution to a subset
-        subversionRevision() // Subversion Revision
-        nodeLabel(String paramName, String nodeLabel) // Limit to node label selection, since 1.26
-    }
-}
-```
-
-Supports <a href="https://wiki.jenkins-ci.org/display/JENKINS/Downstream-Ext+Plugin">Downstream-Ext plugin</a>. The plugin is configured by adding triggers
-to other projects, multiple triggers can be specified. The projects arg is a comma separated list of downstream projects. The condition arg is one of these
-possible values: SUCCESS, UNSTABLE, UNSTABLE_OR_BETTER, UNSTABLE_OR_WORSE, FAILED.  The methods inside the downstreamTriggerClosure are optional, though it
-makes the most sense to call at least one.  Each one is relatively self documenting, mapping directly to what is seen in the UI. The predefinedProp and
-predefinedProps methods are used to accumulate properties, meaning that they can be called multiple times to build a superset of properties.
-
-The `nodeLabel` parameter type requires the
-[NodeLabel Parameter Plugin](https://wiki.jenkins-ci.org/display/JENKINS/NodeLabel+Parameter+Plugin).
-
-Examples:
-```groovy
-publishers {
-    downstreamParameterized {
-        trigger('Project1, Project2', 'UNSTABLE_OR_BETTER', true) {
-            currentBuild() // Current build parameters
-            propertiesFile('dir/my.properties') // Parameters from properties file
-            gitRevision(false) // Pass-through Git commit that was built
-            predefinedProp('key1', 'value1') // Predefined properties
-            predefinedProps([key2: 'value2', key3: 'value3'])
-            predefinedProps('key4=value4\nkey5=value5') // Newline separated
-            matrixSubset('label=="${TARGET}"') // Restrict matrix execution to a subset
-            subversionRevision() // Subversion Revision
-            nodeLabel('label', 'linux') // Limit to node label selection
-        }
-        trigger('Project2') {
-            currentBuild()
-        }
-    }
-}
-```
-
 ### Violations Plugin
 ```groovy
 violations(int perFileDisplayLimit = 100, Closure violationsClosure = null) {
@@ -4136,6 +4216,51 @@ irc {
   notificationMessage('SummaryOnly')
 }
 ```
+
+### Join Trigger
+
+```groovy
+job {
+    publishers {
+        joinTrigger {
+            projects(String... projects)
+            publishers(Closure publisherClosure)
+            evenIfDownstreamUnstable(boolean evenIfDownstreamUnstable = true)
+        }
+    }
+}
+```
+
+Allows a job to be run after all the immediate downstream jobs have completed. Requires the
+[Join Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Join+Plugin).
+
+Currently only the `downstreamParameterized` publisher is supported by the Join Plugin.
+
+```groovy
+job('example-1') {
+    publishers {
+        joinTrigger {
+            projects('upload-to-staging')
+        }
+    }
+}
+
+job('example-2') {
+    publishers {
+        joinTrigger {
+            publishers {
+                downstreamParameterized {
+                    trigger('upload-to-staging') {
+                        currentBuild()
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+(since 1.35)
 
 ### Cobertura coverage report
 
@@ -4646,7 +4771,30 @@ publishers {
 }
 ```
 
-(Since 1.19)
+(since 1.19)
+
+### Aggregate Build Flow Test Results
+
+```groovy
+buildFlowJob {
+    publishers {
+        aggregateBuildFlowTests()
+    }
+}
+```
+
+Aggregates test results from builds started dynamically by build flow jobs. Requires the
+[Build Flow Test Aggregator Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Flow+Test+Aggregator+Plugin).
+
+```groovy
+buildFlowJob('example') {
+    publishers {
+        aggregateBuildFlowTests()
+    }
+}
+```
+
+(since 1.35)
 
 ### Aggregate Downstream Test Results
 
@@ -5331,10 +5479,10 @@ job {
     publishers {
         s3(String profile) {
             entry(String source, String bucket, String region) {
-                storageClass(String storageClass)                   // default is 'STANDARD'
-                noUploadOnFailure(boolean noUploadOnFailure = true) // default is false
-                uploadFromSlave(boolean uploadFromSlave = true)     // default is false
-                managedArtifacts(boolean managedArtifacts = true)   // default is false
+                storageClass(String storageClass)
+                noUploadOnFailure(boolean noUploadOnFailure = true)
+                uploadFromSlave(boolean uploadFromSlave = true)
+                managedArtifacts(boolean managedArtifacts = true)
             }
             metadata(String key, String value)
         }
@@ -5344,15 +5492,15 @@ job {
 
 Adds a S3 bucket publisher. Requires the [S3 Plugin](https://wiki.jenkins-ci.org/display/JENKINS/S3+Plugin).
 
-Valid values for region are `'GovCloud'`, `'US_EAST_1'`, `'US_WEST_1'`, `'US_WEST_2'`, `'EU_WEST_1'`,
-`'AP_SOUTHEAST_1'`, `'AP_SOUTHEAST_2'`, `'AP_NORTHEAST_1'`, `'SA_EAST_1'` or `'CN_NORTH_1'`. The storage class can be
-either `'STANDARD'` or `'REDUCED_REDUNDANCY'`.
+Valid values for region are `'us-gov-west-1'`, `'us-east-1'`, `'us-west-1'`, `'us-west-2'`, `'eu-west-1'`,
+`'eu-central-1'`, `'ap-southeast-1'`, `'ap-southeast-2'`, `'ap-northeast-1'`, `'sa-east-1'` or `'cn-north-1'`. The
+storage class can be either `'STANDARD'` or `'REDUCED_REDUNDANCY'`.
 
 ```groovy
 job('example') {
     publishers {
         s3('myProfile') {
-            entry('foo', 'bar', 'EU_WEST_1') {
+            entry('foo', 'bar', 'eu-west-1') {
                 storageClass('REDUCED_REDUNDANCY')
                 noUploadOnFailure()
                 uploadFromSlave()
@@ -5361,6 +5509,8 @@ job('example') {
     }
 }
 ```
+
+(since 1.26)
 
 ### Flexible publish
 
@@ -5404,7 +5554,7 @@ job('example-2') {
         flexiblePublish {
             condition {
                 and {
-                    stringsMatch('foo', 'bar')
+                    stringsMatch('foo', 'bar', false)
                 } {
                     status('SUCCESS', 'SUCCESS')
                 }

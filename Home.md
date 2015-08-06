@@ -16,6 +16,39 @@ If you want to get fancy you'll want to read up on [[configure block|The Configu
 Have a look at the [Jenkins Job DSL Gradle example](https://github.com/sheehan/job-dsl-gradle-example) to see how to organize a SCM repository for Job DSL scripts.
 
 ## Release Notes
+* 1.36 (August 06 2015)
+ * Added support for the [Compress Build Log Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Compress+Build+Log+Plugin)
+ * Added support for the [Active Choices Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Active+Choices+Plugin)
+ * Enhanced support for the [xUnit Plugin](https://wiki.jenkins-ci.org/display/JENKINS/xUnit+Plugin)
+   ([JENKINS-29753](https://issues.jenkins-ci.org/browse/JENKINS-29753))
+ * Enhanced support for the [Run Condition Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin)
+   ([JENKINS-29503](https://issues.jenkins-ci.org/browse/JENKINS-29503))
+ * Added support for the [Slack Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Slack+Plugin)
+ * Added support for the [Heavy Job Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Heavy+Job+Plugin)
+   ([JENKINS-29499](https://issues.jenkins-ci.org/browse/JENKINS-29499))
+ * Enhanced support for the [Folders Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin)
+   ([JENKINS-29498](https://issues.jenkins-ci.org/browse/JENKINS-29498))
+ * Enhanced support for the [Debian Package Builder Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Debian+Package+Builder+Plugin)
+   ([JENKINS-29502](https://issues.jenkins-ci.org/browse/JENKINS-29502))
+ * Enhanced support for the [Build Blocker Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Blocker+Plugin)
+   ([JENKINS-29629](https://issues.jenkins-ci.org/browse/JENKINS-29629))
+ * Enhanced support for the [Matrix Project Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Matrix+Project+Plugin)
+   ([JENKINS-29375](https://issues.jenkins-ci.org/browse/JENKINS-29375))
+ * Removed automatic IDE support for IDEA, must be provided separately, see [[IDE Support]]
+   ([JENKINS-29668](https://issues.jenkins-ci.org/browse/JENKINS-29668),
+   [JENKINS-29669](https://issues.jenkins-ci.org/browse/JENKINS-29669))
+ * Improved error logging
+   ([JENKINS-16354](https://issues.jenkins-ci.org/browse/JENKINS-16354))
+ * Fixed support for the [Parameterized Trigger Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Trigger+Plugin)
+   ([JENKINS-24851](https://issues.jenkins-ci.org/browse/JENKINS-24851))
+ * Support for the older versions of the [Build Blocker Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Blocker+Plugin)
+   is deprecated, see [Migration](Migration#migrating-to-136)
+ * Support for arbitrary script names has been deprecated, see [Migration](Migration#migrating-to-136)
+ * Some methods in `AbstractJobManagement` have been deprecated and the exception handling has changed, see
+   [Migration](Migration#migrating-to-136)
+ * The `getCredentialsId` method in `JobManagement` has been deprecated, see [Migration](Migration#migrating-to-136)
+ * Removed support for the `@Grab` and `@Grapes` annotations, see [[Migration|Migration#migrating-to-129]]
+ * Removed anything that has been deprecated in 1.29, see [Migration](Migration#migrating-to-129)
 * 1.35 (July 01 2015)
  * Added support for the [Build Flow Test Aggregator Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Flow+Test+Aggregator+Plugin)
    ([JENKINS-28851](https://issues.jenkins-ci.org/browse/JENKINS-28851))

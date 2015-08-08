@@ -144,6 +144,7 @@ freeStyleJob(String name) { // since 1.30
             Closure antClosure = null)
         batchFile(String command)
         buildDescription(String regexp, String description = null) // since 1.31
+        clangScanBuild(Closure clangScanBuildClosure) // since 1.37
         conditionalSteps(Closure conditionalClosure)
         copyArtifacts(String jobName, String includeGlob,
                       Closure buildSelectorClosure)  // deprecated since 1.33
@@ -243,7 +244,9 @@ freeStyleJob(String name) { // since 1.30
         flowdock(String[] tokens, flowdockClosure = null) // since 1.23
         git(Closure gitPublisherClosure) // since 1.22
         githubCommitNotifier() // since 1.21
-        groovyPostBuild(String script, Behavior behavior = Behavior.DoNothing) // since 1.19
+        groovyPostBuild(String script,
+                        Behavior behavior = Behavior.DoNothing) // since 1.19
+        groovyPostBuild(Closure groovyPostbuildClosure) // since 1.37
         hipChat(Closure hipChatClosure = null) // since 1.33
         irc(Closure ircClosure)
         jacocoCodeCoverage(Closure jacocoClosure)
@@ -1138,6 +1141,11 @@ job {
             branch(String name) // calls are accumulated, defaults to '**'
             branches(String... names)
             mergeOptions(String remote = null, String branch)
+            mergeOptions { // since 1.37
+                remote(String remote)
+                branch(String branch)
+                strategy(String mergeStrategy)
+            }
             createTag(boolean createTag = true) // defaults to false
             clean(boolean clean = true) // defaults to false
             wipeOutWorkspace(boolean wipeOut = true) // defaults to false
@@ -1192,6 +1200,8 @@ authentication. The argument for the `credentials` method can either be the ID o
 Note that finding credentials by description has been [[deprecated|Deprecation-Policy]], see [[Migration]].
 
 When Git Plugin version 2.0 or later is used, `mergeOptions` can be called multiple times to merge more than one branch.
+Valid values for `mergeStrategy` are `'default'` (default), `'resolve'`, `'recursive'`, `'octopus'`, `'ours'`, and
+`'subtree'`.
 
 ```groovy
 // checkout repo1 to a sub directory and clean the workspace after checkout
@@ -3307,10 +3317,10 @@ job('example') {
 ```
 multiJob {
     steps {
-        phase(String name, String continuationConditionArg = 'SUCCESSFUL', Closure phaseClosure = null) {
+        phase(String name, String continuationConditionArg = 'SUCCESSFUL') {
             phaseName(String phaseName)
             continuationCondition(String continuationCondition)
-            job(String jobName, boolean currentJobParameters = true, boolean exposedScm = true, Closure phaseJobClosure = null) {
+            job(String jobName, boolean currentJobParameters = true, boolean exposedScm = true) {
                 currentJobParameters(boolean currentJobParameters = true)
                 exposedScm(boolean exposedScm = true)
                 boolParam(String paramName, boolean defaultValue = false)
@@ -3321,7 +3331,8 @@ multiJob {
                 gitRevision(boolean combineQueuedCommits = false)
                 prop(Object key, Object value)
                 props(Map<String, String> map)
-                disableJob(boolean exposedScm = true) // since 1.25
+                disableJob(boolean disableJob = true) // since 1.25
+                abortAllJobs(boolean abortAllJobs = true) //since 1.37
                 killPhaseCondition(String killPhaseCondition) // since 1.25
                 nodeLabel(String paramName, String nodeLabel) // since 1.26
                 configure(Closure configClosure) // since 1.30
@@ -3620,6 +3631,48 @@ job('example-2') {
     }
 }
 ```
+
+### Clang Scan Build
+
+```groovy
+job {
+    steps {
+        clangScanBuild {
+            workspace(String workspace)
+            scheme(String scheme)
+            clangInstallationName(String name)
+            targetSdk(String targetSdk)
+            configuration(String configuration)
+            scanBuildArgs(String args)
+            xcodeBuildArgs(String args)
+        }
+    }
+}
+```
+
+Supports running a Clang scan-build build step. Requires the
+[Clang Scan-Build Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Clang+Scan-Build+Plugin).
+
+The `workspace`, `scheme` and `clangInstallationName` options are mandatory. The example below shows the default values
+for `targetSdk`, `configuration` , `scanBuildArgs` and `xcodeBuildArgs`.
+
+```groovy
+job('example') {
+    steps {
+        clangScanBuild {
+            workspace('Mobile.xcworkspace')
+            scheme('mobile.de')
+            clangInstallationName('Clang Static Code Analyzer')
+            targetSdk('iphonesimulator')
+            configuration('Debug')
+            scanBuildArgs('--use-analyzer Xcode')
+            xcodeBuildArgs('-derivedDataPath $WORKSPACE/build')
+        }
+    }
+}
+```
+
+(since 1.37)
 
 ### Conditional Build Steps
 
@@ -4981,38 +5034,38 @@ publishers {
 
 (Since 1.19)
 
-### [Groovy Postbuild](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Postbuild+Plugin)
-
-Executes Groovy scripts after a build.
+### Groovy Postbuild
 
 ```groovy
-groovyPostBuild(String script, Behavior behavior = Behavior.DoNothing)
+job {
+    publishers {
+        groovyPostBuild(String script,
+                        Behavior behavior = Behavior.DoNothing)
+        groovyPostBuild { // since 1.37
+            script(String script)
+            behavior(Behavior behavior)
+            sandbox(boolean sandbox = true)
+        }
+    }
+}
 ```
 
-Arguments:
-* `script` The Groovy script to execute after the build. See [the plugin's page](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Postbuild+Plugin) for details on what can be done.
-* `behavior` optional. If the script fails, allows you to set mark the build as failed, unstable, or do nothing.
+Executes Groovy scripts after a build. Requires the
+[Groovy Postbuild](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Postbuild+Plugin).
 
-The behavior argument uses an enum, which currently has three values: DoNothing, MarkUnstable, and MarkFailed.
+The `behavior` argument uses an enum, which currently has three values: `Behavior.DoNothing` (default),
+`Behavior.MarkUnstable`, and `Behavior.MarkFailed`.
 
-Examples:
-
-This example will run a groovy script that prints hello, world and if that fails, it won't affect the build's status:
 ```groovy
-    groovyPostBuild('println "hello, world"')
+// run a groovy script and if that fails will mark the build as failed
+job('example') {
+    publishers {
+        groovyPostBuild('println "hello, world"', Behavior.MarkFailed)
+    }
+}
 ```
 
-This example will run a groovy script, and if that fails will mark the build as failed:
-```groovy
-    groovyPostBuild('// some groovy script', Behavior.MarkFailed)
-```
-
-This example will run a groovy script, and if that fails will mark the build as unstable:
-```groovy
-    groovyPostBuild('// some groovy script', Behavior.MarkUnstable)
-```
-
-(Since 1.19)
+(since 1.19)
 
 ### Archive Javadoc
 

@@ -17,7 +17,7 @@ Maven:
             <dependency>
                 <groupId>org.jenkins-ci.plugins</groupId>
                 <artifactId>job-dsl</artifactId>
-                <version>1.33</version>
+                <version>1.37</version>
                 <optional>true</optional>
             </dependency>
             ...

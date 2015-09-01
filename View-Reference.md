@@ -429,7 +429,7 @@ filterExecutors()
 statusFilter(filter)
 ```
 
-Filter the job list by enabled/disabled status. Valid values are `ALL` (default), `ENABLED` and `DISABLED`.
+Filter the job list by enabled/disabled status. Valid values are `ALL` (default), `ENABLED` and `DISABLED`. You'll need to import the appropriate status, such as `import static javaposse.jobdsl.dsl.views.ListView.StatusFilter.ENABLED`.
 
 ```groovy
 statusFilter(ENABLED)

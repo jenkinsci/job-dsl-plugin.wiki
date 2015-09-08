@@ -974,6 +974,7 @@ Contains list of grouping rules. Currently only a rule for groups jobs using a r
 categorizedJobsView('example') {
     categorizationCriteria {
         regexGroupingRule(/^configuration_([^_]+).*$/)
+        regexGroupingRule(/^unit_tests_([^_]+).*$/, 'Unit Tests')
     }
 }
 ```

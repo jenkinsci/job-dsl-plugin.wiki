@@ -3,7 +3,7 @@ are a DSL user, have a look at the [[configure block|The Configure Block]], the 
 and at the [[examples|Real World Examples]] for hints about extending the DSL as a user.
 
 Any Jenkins plugin can provide DSL methods for features they contribute to the job configuration by implementing the
-Job DSL extension point. The extension point is available with Job DSL plugin version 1.33 or later.
+Job DSL extension point. The extension point is available with Job DSL plugin version 1.35 or later.
 
 To be able to use the Job DSL extension point, the Job DSL plugin has to be added to the plugin's dependencies. The
 dependency should be marked as optional, so that the plugin can still be used without the Job DSL plugin.
@@ -17,7 +17,7 @@ Maven:
             <dependency>
                 <groupId>org.jenkins-ci.plugins</groupId>
                 <artifactId>job-dsl</artifactId>
-                <version>1.37</version>
+                <version>1.38</version>
                 <optional>true</optional>
             </dependency>
             ...
@@ -30,7 +30,7 @@ Gradle:
     ...
     dependencies {
         ...
-        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:1.33@jar'
+        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:1.38@jar'
         ...
     }
     ...
@@ -44,7 +44,7 @@ context attribute of the annotation specifies which DSL context should provide t
 implementing `javaposse.jobdsl.dsl.helpers.ExtensibleContext` can be extended, which includes the following classes and
 contexts:
 
-* `javaposse.jobdsl.dsl.helpers.step.ScmContext` for the `scm` and `multiscm` contexts
+* `javaposse.jobdsl.dsl.helpers.ScmContext` for the `scm` and `multiscm` contexts
 * `javaposse.jobdsl.dsl.helpers.step.StepsContext` for the `steps` context
 * `javaposse.jobdsl.dsl.helpers.triggers.TriggerContext` for the `triggers` context
 * `javaposse.jobdsl.dsl.helpers.properties.PropertiesContext` for the `properties` context
@@ -54,6 +54,7 @@ contexts:
 * `javaposse.jobdsl.dsl.helpers.triggers.MavenTriggerContext` for the `triggers` context, but only for Maven jobs
 * `javaposse.jobdsl.dsl.helpers.wrapper.MavenWrapperContext` for the `wrappers` context, but only for Maven jobs 
 * `javaposse.jobdsl.dsl.helpers.AxisContext` for the `axes` context of matrix jobs
+* `javaposse.jobdsl.dsl.helpers.IvyBuilderContext` for the `ivyBuilder` context of Ivy jobs
 
 The parameters of the `@DslExtensionMethod` annotated method are the same parameters that will be available in the DSL.
 Have a look at the [DSL Design](https://github.com/jenkinsci/job-dsl-plugin/blob/master/CONTRIBUTING.md#dsl-design)

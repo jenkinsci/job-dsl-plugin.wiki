@@ -17,7 +17,7 @@ Maven:
             <dependency>
                 <groupId>org.jenkins-ci.plugins</groupId>
                 <artifactId>job-dsl</artifactId>
-                <version>1.38</version>
+                <version>1.39</version>
                 <optional>true</optional>
             </dependency>
             ...
@@ -30,7 +30,7 @@ Gradle:
     ...
     dependencies {
         ...
-        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:1.38@jar'
+        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:1.39@jar'
         ...
     }
     ...
@@ -233,3 +233,7 @@ because build steps can be added multiple times.
 Instances of `ContextExtensionPoint` must be thread-safe. Each subclass will be instantiated only once and reused for
 all seed jobs. Since multiple seed jobs can run in parallel, any `@DslExtensionMethod` and the listener methods can be
 called in parallel.
+
+The following plugins implement the extension point and serve as examples:
+
+* [JGiven Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JGiven+Plugin)

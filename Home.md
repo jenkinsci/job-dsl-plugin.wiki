@@ -20,6 +20,46 @@ Have a look at the [Jenkins Job DSL Gradle example](https://github.com/sheehan/j
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.41 (December 15 2015)
+ * Added support for the [WebLogic Deployer Plugin](https://wiki.jenkins-ci.org/display/JENKINS/WebLogic+Deployer+Plugin)
+   ([JENKINS-21880](https://issues.jenkins-ci.org/browse/JENKINS-21880))
+ * Added support for the [Mantis Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Mantis+Plugin)
+   ([JENKINS-31911](https://issues.jenkins-ci.org/browse/JENKINS-31911))
+ * Added support for the [Gatling Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Gatling+Plugin)
+ * Added support for the
+   [Cucumber Test Result Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Cucumber+Test+Result+Plugin)
+   ([JENKINS-31815](https://issues.jenkins-ci.org/browse/JENKINS-31815))
+ * Added support for the [Ruby Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Ruby+Plugin)
+   ([JENKINS-31783](https://issues.jenkins-ci.org/browse/JENKINS-31783))
+ * Added support for the [BitBucket Plugin](https://wiki.jenkins-ci.org/display/JENKINS/BitBucket+Plugin)
+   ([JENKINS-31788](https://issues.jenkins-ci.org/browse/JENKINS-31788))
+ * Added support for the
+   [Subversion Tagging Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Subversion+Tagging+Plugin)
+   ([JENKINS-31784](https://issues.jenkins-ci.org/browse/JENKINS-31784))
+ * Added support for the [XShell Plugin](https://wiki.jenkins-ci.org/display/JENKINS/XShell+Plugin)
+   ([JENKINS-31512](https://issues.jenkins-ci.org/browse/JENKINS-31512))
+ * Added support for the [Ownership Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Ownership+Plugin)
+   ([JENKINS-31531](https://issues.jenkins-ci.org/browse/JENKINS-31531))
+ * Added support for the
+   [Build Failure Analyzer Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Failure+Analyzer)
+   ([JENKINS-31544](https://issues.jenkins-ci.org/browse/JENKINS-31544))
+ * Added support for the [SLOCCount Plugin](https://wiki.jenkins-ci.org/display/JENKINS/SLOCCount+Plugin)
+   ([JENKINS-29740](https://issues.jenkins-ci.org/browse/JENKINS-29740))
+ * Added support for the [Cucumber Reports Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Cucumber+Reports+Plugin)
+   ([JENKINS-31762](https://issues.jenkins-ci.org/browse/JENKINS-31762))
+ * Support for the older versions of the
+   [CloudBees Folders Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-141)
+ * Support for the older versions of the [Jabber Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Jabber+Plugin) is
+   deprecated, see [Migration](Migration#migrating-to-141)
+ * Enhanced support for the [Run Condition Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin)
+   ([JENKINS-31581](https://issues.jenkins-ci.org/browse/JENKINS-31581))
+ * Enhanced support for the [vSphere Cloud Plugin](https://wiki.jenkins-ci.org/display/JENKINS/vSphere+Cloud+Plugin)
+   ([JENKINS-31818](https://issues.jenkins-ci.org/browse/JENKINS-31818))
+ * Enhanced support for the [Jabber Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Jabber+Plugin)
+   ([#697](https://github.com/jenkinsci/job-dsl-plugin/pull/697))
+ * Fixed support for the [Run Condition Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Run+Condition+Plugin)
+   ([JENKINS-31604](https://issues.jenkins-ci.org/browse/JENKINS-31604))
 * 1.40 (November 08 2015)
  * Increased the minimum supported Jenkins version to 1.609
  * Added support for the [Sauce OnDemand Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Sauce+OnDemand+Plugin)  

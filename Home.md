@@ -20,6 +20,49 @@ Have a look at the [Jenkins Job DSL Gradle example](https://github.com/sheehan/j
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.42 (January 05 2016)
+ * Added support for the [Dashboard View Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Dashboard+View)
+   ([JENKINS-29146](https://issues.jenkins-ci.org/browse/JENKINS-29146))
+ * Added support for the [Workflow Multibranch Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Workflow+Plugin)
+   ([JENKINS-31671](https://issues.jenkins-ci.org/browse/JENKINS-31671),
+   [JENKINS-31719](https://issues.jenkins-ci.org/browse/JENKINS-31719))
+ * Added support for the [JSLint Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JSLint+plugin)
+   ([JENKINS-32195](https://issues.jenkins-ci.org/browse/JENKINS-32195))
+ * Enhanced support for the
+   [PostBuildScript Plugin](https://wiki.jenkins-ci.org/display/JENKINS/PostBuildScript+Plugin)
+   ([JENKINS-31853](https://issues.jenkins-ci.org/browse/JENKINS-31853))
+ * Support for the older versions of the
+   [PostBuildScript Plugin](https://wiki.jenkins-ci.org/display/JENKINS/PostBuildScript+Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-142)
+ * Fixed documentation for the [M2 Release Plugin](https://wiki.jenkins-ci.org/display/JENKINS/M2+Release+Plugin)
+   ([JENKINS-32135](https://issues.jenkins-ci.org/browse/JENKINS-32135))
+ * Added support for the [SeleniumHQ Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Seleniumhq+Plugin)
+   ([JENKINS-31887](https://issues.jenkins-ci.org/browse/JENKINS-31887))
+ * Added support for the
+   [Selenium HTML Report Plugin](https://wiki.jenkins-ci.org/display/JENKINS/seleniumhtmlreport+Plugin)
+   ([JENKINS-31886](https://issues.jenkins-ci.org/browse/JENKINS-31886))
+ * Added support for the [NAnt Plugin](https://wiki.jenkins-ci.org/display/JENKINS/NAnt+Plugin)
+   ([JENKINS-31883](https://issues.jenkins-ci.org/browse/JENKINS-31883))
+ * Added support for the [GitLab Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitLab+Plugin)
+   ([JENKINS-31789](https://issues.jenkins-ci.org/browse/JENKINS-31789))
+ * Added support for the [Ruby Metrics Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RubyMetrics+plugin)
+   ([JENKINS-31830](https://issues.jenkins-ci.org/browse/JENKINS-31830))
+ * Added support for the [DOS Trigger Plugin](https://wiki.jenkins-ci.org/display/JENKINS/DOS+Trigger)
+   ([JENKINS-31879](https://issues.jenkins-ci.org/browse/JENKINS-31879))
+ * Enhanced support for the
+   [Flexible Publish Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Flexible+Publish+Plugin)
+   ([JENKINS-30010](https://issues.jenkins-ci.org/browse/JENKINS-30010))
+ * Enhanced support for the [Task Scanner Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Task+Scanner+Plugin)
+   ([JENKINS-30543](https://issues.jenkins-ci.org/browse/JENKINS-30543))
+ * Support for the older versions of the
+   [Task Scanner Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Task+Scanner+Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-142)
+ * Changed the DSL syntax for `flexiblePublish`, see [Migration](Migration#migrating-to-142)
+ * Check DSL scripts for existence
+   ([JENKINS-30541](https://issues.jenkins-ci.org/browse/JENKINS-30541))
+ * Enhanced support for the [Build Flow Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Flow+Plugin)
+   ([JENKINS-30201](https://issues.jenkins-ci.org/browse/JENKINS-30201))
+ * Removed anything that has been deprecated in 1.35, see [Migration](Migration#migrating-to-135)
 * 1.41 (December 15 2015)
  * Added support for the [WebLogic Deployer Plugin](https://wiki.jenkins-ci.org/display/JENKINS/WebLogic+Deployer+Plugin)
    ([JENKINS-21880](https://issues.jenkins-ci.org/browse/JENKINS-21880))
@@ -251,9 +294,9 @@ Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins
    ([JENKINS-28458](https://issues.jenkins-ci.org/browse/JENKINS-28458))
  * Fixed [Parameterized Trigger Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Trigger+Plugin) build step
    ([JENKINS-28353](https://issues.jenkins-ci.org/browse/JENKINS-28353))
- * Fixed problem with implementing the extension point 
+ * Fixed problem with implementing the extension point
    ([JENKINS-28408](https://issues.jenkins-ci.org/browse/JENKINS-28408))
- * Provide better error message when trying to move a job into a non-existing folder 
+ * Provide better error message when trying to move a job into a non-existing folder
    ([JENKINS-29100](https://issues.jenkins-ci.org/browse/JENKINS-29100))
  * Fixed problem that caused a changing order of elements not to trigger a job update
    ([JENKINS-29107](https://issues.jenkins-ci.org/browse/JENKINS-29107))

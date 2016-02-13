@@ -20,6 +20,54 @@ Have a look at the [Jenkins Job DSL Gradle example](https://github.com/sheehan/j
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.43 (February 13 2016)
+ * Add support for the [Emotional Jenkins Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Emotional+Jenkins+Plugin)
+   ([JENKINS-32907](https://issues.jenkins-ci.org/browse/JENKINS-32907))
+ * Added support for the [Clover PHP Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Clover+PHP+Plugin)
+   ([JENKINS-31557](https://issues.jenkins-ci.org/browse/JENKINS-31557))
+ * Allow `BuildParametersContext` to be extended
+   ([JENKINS-32285](https://issues.jenkins-ci.org/browse/JENKINS-32285))
+ * Enhanced support for the [CloudBees Docker Custom Build Environment
+   Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Docker+Custom+Build+Environment+Plugin)
+   ([JENKINS-32363](https://issues.jenkins-ci.org/browse/JENKINS-32363))
+ * Enhanced support for the [Email-ext Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Email-ext+plugin)
+   ([JENKINS-28986](https://issues.jenkins-ci.org/browse/JENKINS-28986),
+   [JENKINS-30542](https://issues.jenkins-ci.org/browse/JENKINS-30542),
+   [JENKINS-32131](https://issues.jenkins-ci.org/browse/JENKINS-32131))
+ * Enhanced support for the [SonarQube Plugin](https://wiki.jenkins-ci.org/display/JENKINS/SonarQube+plugin)
+   ([JENKINS-32419](https://issues.jenkins-ci.org/browse/JENKINS-32419))
+ * Enhanced support for the [JaCoCo Plugins](https://wiki.jenkins-ci.org/display/JENKINS/JaCoCo+Plugin)
+   ([#729](https://github.com/jenkinsci/job-dsl-plugin/pull/729))
+ * Enchanced support for the [RunDeck Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin)
+   ([#493](https://github.com/jenkinsci/job-dsl-plugin/pull/493))
+ * Enhanced support for the [JUnit Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JUnit+Plugin)
+   ([#734](https://github.com/jenkinsci/job-dsl-plugin/pull/734))
+ * Fixed support for the
+   [Static Code Analysis Plugins](https://wiki.jenkins-ci.org/display/JENKINS/Static+Code+Analysis+Plug-ins)
+   ([#724](https://github.com/jenkinsci/job-dsl-plugin/pull/724))
+ * Fixed support for scripts in directories when using the command line runner
+   ([#740](https://github.com/jenkinsci/job-dsl-plugin/pull/740))
+ * Fixed NPE when checking available permissions
+   ([JENKINS-32598](https://issues.jenkins-ci.org/browse/JENKINS-32598))
+ * Enhanced support for the [Notification Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Notification+Plugin)
+   ([#741](https://github.com/jenkinsci/job-dsl-plugin/pull/741))
+ * Built-in support for the
+   [GitHub Pull Request Builder Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin)
+   is deprecated, see [Migration](Migration#migrating-to-143)
+   ([JENKINS-31214](https://issues.jenkins-ci.org/browse/JENKINS-31214))
+ * Support for the older versions of the [CloudBees Docker Custom Build Environment
+   Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Docker+Custom+Build+Environment+Plugin) is deprecated,
+   see [Migration](Migration#migrating-to-143)
+ * Support for the older versions of the [RunDeck Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin) is
+   deprecated, see [Migration](Migration#migrating-to-143)
+ * Support for the older versions of the [JUnit Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JUnit+Plugin) is
+   deprecated, see [Migration](Migration#migrating-to-143)
+ * Support for the older versions of the
+   [Notification Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Notification+Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-143)
+ * Deprecated some methods in `JobManagement` interface, see [Migration](Migration#migrating-to-143)
+ * Removed anything that has been deprecated in 1.36, see [Migration](Migration#migrating-to-136)
+ * Removed anything that has been deprecated in 1.37, see [Migration](Migration#migrating-to-137)
 * 1.42 (January 05 2016)
  * Added support for the [Dashboard View Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Dashboard+View)
    ([JENKINS-29146](https://issues.jenkins-ci.org/browse/JENKINS-29146))

@@ -1,3 +1,127 @@
+## Migrating to 1.43
+
+### Extended Email
+
+The DSL support for the [Email-ext Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Email-ext+plugin) has changed to
+address several issues.
+
+DSL prior to 1.43
+```groovy
+job('example') {
+    publishers {
+        extendedEmail('me@halfempty.org', 'Oops', 'Something broken') {
+            trigger('PreBuild')
+            trigger(triggerName: 'StillUnstable', subject: 'Subject', body: 'Body', recipientList: 'RecipientList',
+                    sendToDevelopers: true, sendToRequester: true, includeCulprits: true, sendToRecipientList: false)
+            configure { node ->
+                node / contentType << 'text/html'
+            }
+        }
+    }
+}
+```
+
+DSL since 1.43
+```groovy
+job('example') {
+    publishers {
+        extendedEmail {
+            recipientList('me@halfempty.org')
+            defaultSubject('Oops')
+            defaultContent('Something broken')
+            contentType('text/html')
+            triggers {
+                beforeBuild()
+                stillUnstable {
+                    subject('Subject')
+                    content('Body')
+                    sendTo {
+                        developers()
+                        requester()
+                        culprits()
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+### GitHub Pull Request Builder
+
+Built-in support for the
+[GitHub Pull Request Builder Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed. The GitHub Pull Request Builder Plugin implements the Job DSL
+extension point and provides it's own Job DSL syntax since version 1.29.7.
+
+DSL prior to 1.43
+```groovy
+job('example') {
+    triggers {
+        pullRequest {
+        }
+    }
+    publishers {
+        mergePullRequest {
+        }
+    }
+}
+```
+
+DSL since 1.43
+```groovy
+job('example') {
+    triggers {
+        githubPullRequest {
+        }
+    }
+    publishers {
+        mergeGithubPullRequest {
+        }
+    }
+}
+```
+
+### Docker Custom Build Environment
+
+Support for versions older than 1.6.2 of the [CloudBees Docker Custom Build Environment
+Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Docker+Custom+Build+Environment+Plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed.
+
+### Rundeck
+
+Support for versions older than 3.4 of the [RunDeck Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin)
+is [[deprecated|Deprecation-Policy]] and will be removed.
+
+### JUnit
+
+Support for versions older than 1.10 of the [JUnit Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JUnit+Plugin)
+is [[deprecated|Deprecation-Policy]] and will be removed.
+
+### Notification
+
+Support for versions older than 1.8 of the
+[Notification Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Notification+Plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed.
+
+### JobManagement
+
+Two methods in the `JobManagement` interface, `getPluginVersion` and `getJenkinsVersion`, are
+[[deprecated|Deprecation-Policy]] and will be removed to get rid of the `org.jenkins-ci:version-number` dependency in
+`job-dsl-core`. Use `isMinimumPluginVersionInstalled` as a replacement for `getPluginVersion`.
+
+API prior to 1.43
+```groovy
+if (!jobManagement.getPluginVersion('git')?.isOlderThan(new VersionNumber('2.4.0'))) {
+}
+```
+
+API since 1.43
+```groovy
+if (jobManagement.isMinimumPluginVersionInstalled('git', '2.4.0')) {
+}
+```
+
 ## Migrating to 1.42
 
 ### Task Scanner

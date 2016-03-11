@@ -1,3 +1,126 @@
+## Migrating to 1.44
+
+### Git
+
+DSL support for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin) has been changed to reflect the
+configuration style of version 2.0 of the Git plugin.
+
+DSL prior to 1.44
+```groovy
+job('example') {
+    scm {
+        git {
+            strategy {
+                inverse()
+            }
+            mergeOptions {
+                remote('origin')
+                branch('feature')
+            }
+            createTag()
+            clean()
+            wipeOutWorkspace()
+            remotePoll(false)
+            shallowClone()
+            reference('/git/repo.git')
+            cloneTimeout(10)
+            recursiveSubmodules()
+            trackingSubmodules()
+            pruneBranches()
+            localBranch('ci')
+            relativeTargetDir('ws')
+            ignoreNotifyCommit()
+        }
+    }
+}
+```
+
+DSL since 1.44
+```groovy
+job('example') {
+    scm {
+        git {
+            extensions {
+                choosingStrategy {
+                    inverse()
+                }
+                mergeOptions {
+                    remote('origin')
+                    branch('feature')
+                }
+                perBuildTag()
+                cleanAfterCheckout()
+                wipeOutWorkspace()
+                disableRemotePoll()
+                cloneOptions {
+                    shallow()
+                    reference('/git/repo.git')
+                    timeout(10)
+                }
+                submoduleOptions {
+                    recursive()
+                    tracking()
+                }
+                pruneBranches()
+                localBranch('ci')
+                relativeTargetDirectory('ws')
+                ignoreNotifyCommit()
+            }
+        }
+    }
+}
+```
+
+### Lockable Resources
+
+Support for versions older than 1.7 of the
+[Lockable Resources Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Lockable+Resources+Plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed.
+
+### IRC
+
+Support for versions older than 2.27 of the [IRC Plugin](https://wiki.jenkins-ci.org/display/JENKINS/IRC+Plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed.
+
+### JobManagement
+
+The method `JobManagement#createOrUpdateConfig(String path, String config, boolean ignoreExisting)` has been
+[[deprecated|Deprecation-Policy]] since 1.33 and has been removed. Use
+`JobManagement#createOrUpdateConfig(Item item, boolean ignoreExisting)` instead.
+
+### Moved Classes
+
+The classes `javaposse.jobdsl.dsl.helpers.WorkflowDefinitionContext` and `javaposse.jobdsl.dsl.helpers.CpsContext` have
+been moved to the `javaposse.jobdsl.dsl.helpers.workflow` package.
+
+### WithXmlAction
+
+The class `javaposse.jobdsl.dsl.WithXmlAction` is [[deprecated|Deprecation-Policy]] and will be removed. Use
+`javaposse.jobdsl.dsl.ContextHelper#executeConfigureBlock` to evaluate a configure block.
+
+### Perforce
+
+The method `p4(String viewSpec, Closure closure)` in the SCM context is [[deprecated|Deprecation-Policy]] and will be
+removed.
+
+DSL prior to 1.44
+```groovy
+job('example') {
+    scm {
+        p4('//depot/example/... //workspace/...')
+    }
+}
+```
+
+DSL since 1.44
+```groovy
+job('example') {
+    scm {
+        p4('//depot/example/... //workspace/...', 'rolem')
+    }
+}
+```
+
 ## Migrating to 1.43
 
 ### Extended Email
@@ -121,6 +244,11 @@ API since 1.43
 if (jobManagement.isMinimumPluginVersionInstalled('git', '2.4.0')) {
 }
 ```
+
+### ExtensibleContext
+
+The classes `ExtensibleContext` and `AbstractExtensibleContext` have been moved from the `javaposse.jobdsl.dsl.helpers`
+package to `javaposse.jobdsl.dsl`. This should not affect DSL scripts.
 
 ## Migrating to 1.42
 

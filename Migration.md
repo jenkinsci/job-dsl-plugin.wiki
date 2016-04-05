@@ -1,3 +1,73 @@
+## Migrating to 1.45
+
+### Docker Build and Publish
+
+Support for versions older than 1.2 of the [CloudBees Docker Build and Publish
+Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Docker+Build+and+Publish+plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed.
+
+### DslScriptLoader
+
+The `runDslEngine` methods in `DslScriptLoader` are [[deprecated|Deprecation-Policy]] and will be removed. Use the new
+`runScripts` method instead.
+
+### EnvInject
+
+Support for the [EnvInject Plugin](https://wiki.jenkins-ci.org/display/JENKINS/EnvInject+Plugin) has changed to enable
+masking passwords and enabling / disabling global passwords injection. Global passwords injection is disabled by default
+to match the plugin's default configuration.
+
+DSL prior to 1.45
+```groovy
+job('example') {
+    wrappers {
+        injectPasswords()
+    }
+}
+```
+
+DSL since 1.45
+```groovy
+job('example') {
+    wrappers {
+        injectPasswords {
+            injectGlobalPasswords()
+        }
+    }
+}
+```
+
+### Priority Sorter
+
+Support for versions older than 3.4 of the
+[Priority Sorter Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Priority+Sorter+Plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed. The top-level `priority` method is deprecated and only supports
+plugin version prior to 3.0. A new `priority` method has been added to the `properties` context which will support
+plugin versions starting from 3.4.
+
+DSL prior to 1.45
+```groovy
+job('example') {
+    priority(5)
+}
+```
+
+DSL since 1.45
+```groovy
+job('example') {
+    properties {
+        priority(5)
+    }
+}
+```
+
+### Build Node Column
+
+The [Build Node Column Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Node+Column+Plugin) is deprecated and
+has been replaced by the [Extra Columns Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Extra+Columns+Plugin). DSL
+support for the Build Node Column Plugin is [[deprecated|Deprecation-Policy]] as well and will be removed. Use the Extra
+Columns Plugin instead, the DSL syntax stays the same.
+
 ## Migrating to 1.44
 
 ### Git

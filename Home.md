@@ -20,6 +20,59 @@ Have a look at the [Jenkins Job DSL Gradle example](https://github.com/sheehan/j
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.45 (April 05 2016)
+ * Added support for the [CMake Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CMake+Plugin)
+   ([JENKINS-33829](https://issues.jenkins-ci.org/browse/JENKINS-33829))
+ * Added support for the [JIRA Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JIRA+Plugin)
+   ([JENKINS-31545](https://issues.jenkins-ci.org/browse/JENKINS-31545))
+ * Added support for the
+   [BuildResultTrigger Plugin](https://wiki.jenkins-ci.org/display/JENKINS/BuildResultTrigger+Plugin)
+   ([JENKINS-33463](https://issues.jenkins-ci.org/browse/JENKINS-33463))
+ * Enhanced documentation for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin)
+   ([JENKINS-33482](https://issues.jenkins-ci.org/browse/JENKINS-33482))
+ * Enhanced support for the [SonarQube Plugin](https://wiki.jenkins-ci.org/display/JENKINS/SonarQube+plugin)
+   ([JENKINS-33792](https://issues.jenkins-ci.org/browse/JENKINS-33792))
+ * Enhanced support for [xUnit Plugin](https://wiki.jenkins-ci.org/display/JENKINS/xUnit+Plugin)
+   ([#725](https://github.com/jenkinsci/job-dsl-plugin/pull/725))
+ * Enhanced support for the [View Job Filters Plugin](https://wiki.jenkins-ci.org/display/JENKINS/View+Job+Filters) and
+   the [Release Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Release+Plugin)
+   ([JENKINS-33416](https://issues.jenkins-ci.org/browse/JENKINS-33416),
+   [JENKINS-33675](https://issues.jenkins-ci.org/browse/JENKINS-33675))
+ * Enhanced support for [Maven Project Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Maven+Project+Plugin)
+   ([JENKINS-33823](https://issues.jenkins-ci.org/browse/JENKINS-33823))
+ * Enhanced support for the [Extra Columns Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Extra+Columns+Plugin)
+   ([JENKINS-32785](https://issues.jenkins-ci.org/browse/JENKINS-32785),
+   [JENKINS-33676](https://issues.jenkins-ci.org/browse/JENKINS-33676),
+   [JENKINS-33677](https://issues.jenkins-ci.org/browse/JENKINS-33677))
+ * Improved script execution performance by re-using script engines
+   ([#782](https://github.com/jenkinsci/job-dsl-plugin/pull/782))
+ * Enhanced support for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin)
+   ([#790](https://github.com/jenkinsci/job-dsl-plugin/pull/790))
+ * Enhanced support for the [Priority Sorter Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Priority+Sorter+Plugin)
+   ([JENKINS-29678](https://issues.jenkins-ci.org/browse/JENKINS-29678))
+ * Enhanced support for the [CloudBees Docker Build and Publish
+   Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Docker+Build+and+Publish+plugin)
+   ([JENKINS-33439](https://issues.jenkins-ci.org/browse/JENKINS-33439))
+ * Allow `EnvironmentVariableContributorsContext` to be extended
+   ([JENKINS-32742](https://issues.jenkins-ci.org/browse/JENKINS-32742))
+ * Added a `__FILE__` script variable containing the script location
+   ([JENKINS-25935](https://issues.jenkins-ci.org/browse/JENKINS-25935))
+ * Support for the older versions of the [CloudBees Docker Build and Publish
+   Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Docker+Build+and+Publish+plugin) is deprecated, see
+   [Migration](Migration#migrating-to-145)
+ * Support for [Build Node Column Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Node+Column+Plugin) is
+   deprecated, see [Migration](Migration#migrating-to-145)
+ * Support for the older versions of the
+   [Priority Sorter Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Priority+Sorter+Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-145)
+ * Enhanced support for the [EnvInject Plugin](https://wiki.jenkins-ci.org/display/JENKINS/EnvInject+Plugin)
+   ([#747](https://github.com/jenkinsci/job-dsl-plugin/pull/747))
+ * Deprecated a method for the [EnvInject Plugin](https://wiki.jenkins-ci.org/display/JENKINS/EnvInject+Plugin), see
+   [Migration](Migration#migrating-to-145)
+ * Add support for the
+   [Git Chooser Alternative Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Chooser+Alternative+Plugin)
+   ([JENKINS-33782](https://issues.jenkins-ci.org/browse/JENKINS-33782))
+ * Removed anything that has been deprecated in 1.39, see [Migration](Migration#migrating-to-139)
 * 1.44 (March 11 2016)
  * Added support for the [Mattermost Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Mattermost+Plugin)
    ([JENKINS-32764](https://issues.jenkins-ci.org/browse/JENKINS-32764))
@@ -57,7 +110,7 @@ Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins
  * Support for the older versions of the [IRC Plugin](https://wiki.jenkins-ci.org/display/JENKINS/IRC+Plugin) is
    deprecated, see [Migration](Migration#migrating-to-144)
  * Deprecated a method for the [Perforce Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Perforce+Plugin), see
-   [Migration](Migration#migrating-to-144) 
+   [Migration](Migration#migrating-to-144)
  * Deprecated several methods for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin), see
    [Migration](Migration#migrating-to-144)
  * Deprecated the `WithXmlAction` class, see [Migration](Migration#migrating-to-144)

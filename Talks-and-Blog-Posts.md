@@ -1,8 +1,14 @@
 This is a collection of talks, presentations and blog posts about the Job DSL plugin.
 
 * April 2016
+    * Diabol: [The power of Jenkins Job DSL](http://blog.diabol.se/?p=906)
+      by [Tommy Tynjä](https://twitter.com/tommysdk)
     * Mesosphere Documentation:
       [Using the Jenkins Job DSL plugin](https://docs.mesosphere.com/usage/managing-services/velocity/jenkins-job-dsl-plugin/)
+* March 2016
+    * Slalom:
+      [Automatically generating Jenkins jobs](https://www.slalom.com/thinking/automatically-generating-jenkins-jobs)
+      by [Jim Graf](https://twitter.com/jamesggraf)
 * February 2016
     * DZone DevOps:
       [The Jenkins Job DSL Plugin in Practice](https://dzone.com/articles/the-jenkins-job-dsl-plugin-in-practice)
@@ -10,7 +16,7 @@ This is a collection of talks, presentations and blog posts about the Job DSL pl
 * January 2016
     * FOSDEM:
       [Jenkins as a Code](https://fosdem.org/2016/schedule/event/jenkins_as_code/)
-      by [Łukasz Szczęsny](https://twitter.com/wybczu) and [Marcin Zajączkowski](https://twitter.com/SolidSoftBlog)
+      by [�?ukasz Szczęsny](https://twitter.com/wybczu) and [Marcin Zajączkowski](https://twitter.com/SolidSoftBlog)
     * Praqma:
       [Delving into Job DSL](http://www.praqma.com/stories/delving-into-job-dsl/)
 * December 2015

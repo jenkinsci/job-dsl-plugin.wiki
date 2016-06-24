@@ -26,6 +26,31 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.48 (June 24 2016)
+ * Added option to ignore missing DSL script files or empty wildcards
+   ([JENKINS-34060](https://issues.jenkins-ci.org/browse/JENKINS-34060))
+ * Improved support for the [Build-timeout Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build-timeout+Plugin)
+   ([JENKINS-35228](https://issues.jenkins-ci.org/browse/JENKINS-35228))
+ * Enhanced support for the
+   [Flexible Publish Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Flexible+Publish+Plugin)
+   ([JENKINS-34282](https://issues.jenkins-ci.org/browse/JENKINS-34282))
+ * Enhanced support for the
+   [Throttle Concurrent Builds Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Throttle+Concurrent+Builds+Plugin)
+   ([JENKINS-32631](https://issues.jenkins-ci.org/browse/JENKINS-32631))
+ * Enhanced support for the [Release Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Release+Plugin)
+   ([JENKINS-33341](https://issues.jenkins-ci.org/browse/JENKINS-33341))
+ * Enhanced support for the [Subversion Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Subversion+Plugin)
+   ([JENKINS-34091](https://issues.jenkins-ci.org/browse/JENKINS-34091))
+ * Enhanced support for the
+   [Delivery Pipeline Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Delivery+Pipeline+Plugin)
+   ([#863](https://github.com/jenkinsci/job-dsl-plugin/pull/863),
+   [#872](https://github.com/jenkinsci/job-dsl-plugin/pull/872))
+ * Made `ExecuteDslScripts` build step compatible with [Pipeline Plugin](https://github.com/jenkinsci/pipeline-plugin)
+   ([JENKINS-35282](https://issues.jenkins-ci.org/browse/JENKINS-35282))
+ * Several classes and some constructors have been deprecated, see [Migration](Migration#migrating-to-148)
+ * Removed optional dependency to
+   [CloudBees Folders Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin)
+ * Removed anything that has been deprecated in 1.41, see [Migration](Migration#migrating-to-141)
 * 1.47 (May 24 2016)
  * Improved support for [[Testing DSL Scripts]]
    ([JENKINS-29091](https://issues.jenkins-ci.org/browse/JENKINS-29091))

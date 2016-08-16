@@ -26,6 +26,35 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.49 (August 16 2016)
+ * Enhanced support for the [Sauce OnDemand Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Sauce+OnDemand+Plugin)
+   ([JENKINS-36370](https://issues.jenkins-ci.org/browse/JENKINS-36370))
+ * Enhanced support for the [HTTP Request Plugin](https://wiki.jenkins-ci.org/display/JENKINS/HTTP+Request+Plugin)
+   ([#879](https://github.com/jenkinsci/job-dsl-plugin/pull/879))
+ * Enhanced support for the [Gradle Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Gradle+Plugin)
+   ([JENKINS-33093](https://issues.jenkins-ci.org/browse/JENKINS-33093))
+ * Enhanced support for the [Extra Columns Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Extra+Columns+Plugin)
+   ([#882](https://github.com/jenkinsci/job-dsl-plugin/pull/882))
+ * Enhanced support for the [Groovy Postbuild Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Postbuild+Plugin)
+   ([#884](https://github.com/jenkinsci/job-dsl-plugin/pull/884))
+ * Updated [Structs Plugin](https://github.com/jenkinsci/structs-plugin) dependency to version 1.2
+ * Improved support for [[Automatically Generated DSL]]: print deprecation warnings and show deprecated methods in API
+   viewer
+ * Added symbol to allow nicer pipeline syntax, see
+   [Use Job DSL in Pipeline scripts](User-Power-Moves#use-job-dsl-in-pipeline-scripts)
+   ([JENKINS-36768](https://issues.jenkins-ci.org/browse/JENKINS-36768))
+ * Added a `SEED_JOB` script variable which provides access to the seed job,
+   see [Job DSL Commands](Job-DSL-Commands#seed-job)
+ * Fixed issues with embedded API Viewer
+   ([#886](https://github.com/jenkinsci/job-dsl-plugin/pull/886))
+ * Fixed compatibility with Pipeline Snippet Generator
+   ([JENKINS-36502](https://issues.jenkins-ci.org/browse/JENKINS-36502))
+ * Deprecated the `scriptLocation` property of the `ExecuteDslScripts` build step, see
+   [Migration](Migration#migrating-to-149)
+ * Improved error message when trying to change the type of a view
+   ([#888](https://github.com/jenkinsci/job-dsl-plugin/pull/888))
+ * Removed anything that has been deprecated in 1.42, see [Migration](Migration#migrating-to-142)
+ * Removed anything that has been deprecated in 1.43, see [Migration](Migration#migrating-to-143)
 * 1.48 (June 24 2016)
  * Added option to ignore missing DSL script files or empty wildcards
    ([JENKINS-34060](https://issues.jenkins-ci.org/browse/JENKINS-34060))

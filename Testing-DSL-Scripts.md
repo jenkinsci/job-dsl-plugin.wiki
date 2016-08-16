@@ -16,7 +16,7 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
     apply plugin: 'groovy'
 
     ext {
-        jobDslVersion = '1.48'
+        jobDslVersion = '1.49'
         jenkinsVersion = '1.625'
     }
 
@@ -50,7 +50,7 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
         // Job DSL plugin including plugin dependencies
         testCompile "org.jenkins-ci.plugins:job-dsl:${jobDslVersion}"
         testCompile "org.jenkins-ci.plugins:job-dsl:${jobDslVersion}@jar"
-        testCompile 'org.jenkins-ci.plugins:structs:1.1@jar'
+        testCompile 'org.jenkins-ci.plugins:structs:1.2@jar'
 
         // plugins to install in test instance
         testPlugins 'org.jenkins-ci.plugins:ghprb:1.31.4'

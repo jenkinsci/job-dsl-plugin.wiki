@@ -26,6 +26,10 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.50 (August 17 2016)
+ * Fixed regression when updating views
+   ([JENKINS-37450](https://issues.jenkins-ci.org/browse/JENKINS-37450))
+ * Removed unnecessary transitive dependencies to `xmlpull:xmlpull` and `xpp3:xpp3_min`
 * 1.49 (August 16 2016)
  * Enhanced support for the [Sauce OnDemand Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Sauce+OnDemand+Plugin)
    ([JENKINS-36370](https://issues.jenkins-ci.org/browse/JENKINS-36370))
@@ -37,12 +41,16 @@ Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins
    ([#882](https://github.com/jenkinsci/job-dsl-plugin/pull/882))
  * Enhanced support for the [Groovy Postbuild Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+Postbuild+Plugin)
    ([#884](https://github.com/jenkinsci/job-dsl-plugin/pull/884))
+ * Allow extensions for job view filters
+   ([#896](https://github.com/jenkinsci/job-dsl-plugin/pull/896))
  * Updated [Structs Plugin](https://github.com/jenkinsci/structs-plugin) dependency to version 1.2
  * Improved support for [[Automatically Generated DSL]]: print deprecation warnings and show deprecated methods in API
    viewer
  * Added symbol to allow nicer pipeline syntax, see
    [Use Job DSL in Pipeline scripts](User-Power-Moves#use-job-dsl-in-pipeline-scripts)
    ([JENKINS-36768](https://issues.jenkins-ci.org/browse/JENKINS-36768))
+ * Improved script processing performance
+   ([JENKINS-37138](https://issues.jenkins-ci.org/browse/JENKINS-37138))
  * Added a `SEED_JOB` script variable which provides access to the seed job,
    see [Job DSL Commands](Job-DSL-Commands#seed-job)
  * Fixed issues with embedded API Viewer

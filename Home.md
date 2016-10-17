@@ -26,6 +26,38 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.52 (October 17 2016)
+ * Increased the minimum supported Jenkins version to 1.642
+ * Enhanced support for the [Exclusion Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Exclusion-Plugin)
+   ([JENKINS-36683](https://issues.jenkins-ci.org/browse/JENKINS-36683))
+ * Enhanced support for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin)
+   ([#930](https://github.com/jenkinsci/job-dsl-plugin/pull/930))
+ * Enhanced support for the [Multijob Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Multijob+Plugin)
+   ([#929](https://github.com/jenkinsci/job-dsl-plugin/pull/929))
+ * Enhanced support for the [JUnit Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JUnit+Plugin)
+   ([#928](https://github.com/jenkinsci/job-dsl-plugin/pull/928))
+ * Added an option to mark a seed job build as failed if a plugin must be installed or updated to support all feature
+   used in DSL scripts
+   ([JENKINS-37417](https://issues.jenkins-ci.org/browse/JENKINS-37417))
+ * Added an option to mark a seed job build as unstable when using deprecated features
+   ([JENKINS-37418](https://issues.jenkins-ci.org/browse/JENKINS-37418))
+ * Allow `CredentialsBindingContext` to be extended
+   ([#920](https://github.com/jenkinsci/job-dsl-plugin/pull/920))
+ * Fixed problem with embedded API viewer
+   ([JENKINS-38456](https://issues.jenkins-ci.org/browse/JENKINS-38456),
+   [JENKINS-38964](https://issues.jenkins-ci.org/browse/JENKINS-38964))
+ * Sort generated items by name on the seed job's summary and build pages
+   ([JENKINS-38648](https://issues.jenkins-ci.org/browse/JENKINS-38648))
+ * Support for the older versions of the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin) is
+   deprecated, see [Migration](Migration#migrating-to-152)
+ * Support for the older versions of the [Multijob Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Multijob+Plugin)
+   is deprecated, see [Migration](Migration#migrating-to-152)
+ * Support for the older versions of the
+   [Exclusion Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Exclusion-Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-152)
+ * Support for the [RunDeck Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin) is deprecated, see
+   [Migration](Migration#migrating-to-152)
+ * Removed anything that has been deprecated in 1.45, see [Migration](Migration#migrating-to-145)
 * 1.51 (September 13 2016)
  * Enhanced support for the [RunDeck Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin)
    ([#885](https://github.com/jenkinsci/job-dsl-plugin/pull/885))

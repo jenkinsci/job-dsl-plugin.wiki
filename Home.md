@@ -26,6 +26,33 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.58 (February 16 2017)
+ * Increased the minimum supported Jenkins version to 1.651
+ * Added support for the
+   [GitHub Branch Source Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+Branch+Source+Plugin)
+   ([JENKINS-39977](https://issues.jenkins-ci.org/browse/JENKINS-39977))
+ * Enhanced support for
+   [Config File Provider Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Config+File+Provider+Plugin)
+   ([JENKINS-33630](https://issues.jenkins-ci.org/browse/JENKINS-33630),
+   [JENKINS-39754](https://issues.jenkins-ci.org/browse/JENKINS-39754),
+   [JENKINS-40719](https://issues.jenkins-ci.org/browse/JENKINS-40719))
+ * Enhanced support for the [GitLab Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitLab+Plugin)
+   ([JENKINS-41485](https://issues.jenkins-ci.org/browse/JENKINS-41485),
+   [JENKINS-41789](https://issues.jenkins-ci.org/browse/JENKINS-41789))
+ * Fixed a problem with the plugin's dependencies 
+  ([JENKINS-41001](https://issues.jenkins-ci.org/browse/JENKINS-41001))
+ * Fixed a problem with Windows paths on Unix
+  ([JENKINS-41612](https://issues.jenkins-ci.org/browse/JENKINS-41612))
+ * Improved error message for invalid enum values
+  ([JENKINS-41270](https://issues.jenkins-ci.org/browse/JENKINS-41270))
+ * Show only one link to embedded API viewer
+  ([JENKINS-41083](https://issues.jenkins-ci.org/browse/JENKINS-41083))
+ * The syntax for creating config files is changing, see [Migration](Migration#migrating-to-158)
+ * Most classes and related methods for creating config files are deprecated, see
+   [Migration](Migration#migrating-to-158)
+ * Support for the older versions of the [GitLab Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitLab+Plugin) is
+   deprecated, see [Migration](Migration#migrating-to-158)
+ * Removed anything that has been deprecated in 1.49, see [Migration](Migration#migrating-to-149)
 * 1.57 (January 15 2017)
  * Updated optional
    [Config File Provider Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Config+File+Provider+Plugin) dependency to

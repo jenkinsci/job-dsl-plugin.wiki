@@ -28,6 +28,22 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.61 (April 17 2017)
+  * Enhanced support for the [Stash Notifier Plugin](https://wiki.jenkins-ci.org/display/JENKINS/StashNotifier+Plugin)
+    ([JENKINS-42900](https://issues.jenkins-ci.org/browse/JENKINS-42900),
+    [JENKINS-29183](https://issues.jenkins-ci.org/browse/JENKINS-29183))
+  * Enhanced support for the [Join Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Join+Plugin)
+    ([JENKINS-43219](https://issues.jenkins-ci.org/browse/JENKINS-43219))
+  * Fixed a problem with `readFileFromWorkspace`
+    ([JENKINS-43537](https://issues.jenkins-ci.org/browse/JENKINS-43537))
+  * Do not print a warning when config file name equals config file identifier
+    ([JENKINS-43345](https://issues.jenkins-ci.org/browse/JENKINS-43345))
+  * Support for the older versions of the [Join Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Join+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-161)
+  * Support for the older versions of the
+    [Stash Notifier Plugin](https://wiki.jenkins-ci.org/display/JENKINS/StashNotifier+Plugin) is deprecated, see
+    [Migration](Migration#migrating-to-161)
+  * Removed anything that has been deprecated in 1.52, see [Migration](Migration#migrating-to-152)
 * 1.60 (April 10 2017)
   * Enabled script approval with the
     [Script Security Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Script+Security+Plugin), see

@@ -28,6 +28,42 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.62 (May 09 2017)
+  * Show enum values for generated DSL in embedded API viewer
+    [#1020](https://github.com/jenkinsci/job-dsl-plugin/pull/1020)
+  * Added option to remove unreferenced config files
+    ([JENKINS-40720](https://issues.jenkins-ci.org/browse/JENKINS-40720))
+  * Enhanced support for the
+    [Pipeline Multibranch Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Pipeline+Multibranch+Plugin)
+    ([JENKINS-43693](https://issues.jenkins-ci.org/browse/JENKINS-43693))
+  * Enhanced support for the [Parameterized Remote Trigger
+    Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Remote+Trigger+Plugin)
+    ([JENKINS-43025](https://issues.jenkins-ci.org/browse/JENKINS-43025))
+  * Fixed problem with absolute paths when using "Seed Job" lookup strategy
+    ([JENKINS-43991](https://issues.jenkins-ci.org/browse/JENKINS-43991))
+  * Improved error handling and fail if an item or view could not be created or updated
+    ([JENKINS-43991](https://issues.jenkins-ci.org/browse/JENKINS-43991))
+  * Allow `..` path segments in job, folder and view names.
+    ([JENKINS-40732](https://issues.jenkins-ci.org/browse/JENKINS-40732))
+  * Added a switch to the command line runner to put the script's directory on the classpath, see
+    [User-Power-Moves](User-Power-Moves#run-a-dsl-script-locally)
+    ([JENKINS-42299](https://issues.jenkins-ci.org/browse/JENKINS-42299))
+  * Support for the older versions of the [Parameterized Remote Trigger
+    Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Parameterized+Remote+Trigger+Plugin) is deprecated, see
+    [Migration](Migration#migrating-to-162)
+  * Support for the [Build Flow Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Flow+Plugin) is deprecated,
+    see [Migration](Migration#migrating-to-162)
+  * Support for the [Active Choices Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Active+Choices+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-162)
+  * Support for the [PostBuildScript Plugin](https://wiki.jenkins-ci.org/display/JENKINS/PostBuildScript+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-162)
+  * Support for the [ArtifactDeployer Plugin](https://wiki.jenkins-ci.org/display/JENKINS/ArtifactDeployer+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-162)
+  * Support for the [Subversion Tagging Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Subversion+Tagging+Plugin)
+    is deprecated, see [Migration](Migration#migrating-to-162)
+  * Support for the [Grails Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Grails+Plugin) is deprecated, see
+    [Migration](Migration#migrating-to-162)
+  * Removed anything that has been deprecated in 1.53, see [Migration](Migration#migrating-to-153)
 * 1.61 (April 17 2017)
   * Enhanced support for the [Stash Notifier Plugin](https://wiki.jenkins-ci.org/display/JENKINS/StashNotifier+Plugin)
     ([JENKINS-42900](https://issues.jenkins-ci.org/browse/JENKINS-42900),

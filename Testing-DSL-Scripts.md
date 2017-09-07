@@ -16,7 +16,7 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
     apply plugin: 'groovy'
 
     ext {
-        jobDslVersion = '1.64'
+        jobDslVersion = '1.65'
         jenkinsVersion = '2.19'
     }
 
@@ -37,6 +37,12 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
 
     configurations {
         testPlugins {}
+
+        // see JENKINS-45512
+        testCompile {
+            exclude group: 'xalan'
+            exclude group: 'xerces'
+        }
     }
 
     dependencies {

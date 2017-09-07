@@ -28,6 +28,31 @@ organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.65 (September 07 2017)
+  * Enhanced support for the [Pipeline Plugin](https://github.com/jenkinsci/pipeline-plugin)
+    ([JENKINS-46463](https://issues.jenkins-ci.org/browse/JENKINS-46463))
+  * Enhanced support for the
+    [Delivery Pipeline Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Delivery+Pipeline+Plugin)
+    ([#1046](https://github.com/jenkinsci/job-dsl-plugin/pull/1046))
+  * Enhanced support for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin)
+    ([#1049](https://github.com/jenkinsci/job-dsl-plugin/pull/1049))
+  * Enhanced support for the [Multijob Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Multijob+Plugin)
+    ([#1050](https://github.com/jenkinsci/job-dsl-plugin/pull/1050))
+  * Fixed documentation for the
+    [Throttle Concurrent Builds Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Throttle+Concurrent+Builds+Plugin)
+    ([#1042](https://github.com/jenkinsci/job-dsl-plugin/pull/1042))
+  * Updated documentation to avoid undesired libraries on the test classpath
+    ([JENKINS-45512](https://issues.jenkins-ci.org/browse/JENKINS-45512))
+  * Changed visibility of a method in `JenkinsJobManagement`
+    ([JENKINS-45921](https://issues.jenkins-ci.org/browse/JENKINS-45921))
+  * Provide better error message when job name ends with slash
+    ([JENKINS-44158](https://issues.jenkins-ci.org/browse/JENKINS-44158))
+  * Fixed problem with static analysis plugins
+    ([JENKINS-46042](https://issues.jenkins-ci.org/browse/JENKINS-46042))
+  * Fixed problem with `using` in Pipeline jobs
+    ([JENKINS-45812](https://issues.jenkins-ci.org/browse/JENKINS-45812))
+  * Removed anything that has been deprecated in 1.57, see [Migration](Migration#migrating-to-157)
+  * Removed anything that has been deprecated in 1.58, see [Migration](Migration#migrating-to-158)
 * 1.64 (July 07 2017)
   * Increased the minimum supported Java version to JDK 7
   * Increased the minimum supported Jenkins version to 2.19

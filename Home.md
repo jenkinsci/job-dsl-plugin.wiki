@@ -21,13 +21,36 @@ Not all of the 1000+ Jenkins plugins are supported by the built-in DSL. If the
 
 If you want to get fancy you'll want to read up on [[configure block|The Configure Block]], which gives you direct access to the `config.xml`.
 
-Have a look at the [Jenkins Job DSL Gradle example](https://github.com/sheehan/job-dsl-gradle-example) to see how to
-organize a SCM repository for Job DSL scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and
-[[IDE Support]].
+Have a look at [Jenkins Job DSL Gradle example](https://github.com/sheehan/job-dsl-gradle-example) or
+[Job DSL Sample](https://github.com/unguiculus/job-dsl-sample) to see how to organize a SCM repository for Job DSL
+scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Support]].
 
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.66 (October 14 2017)
+  * Enhanced support for the [Notification Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Notification+Plugin)
+    ([#1067](https://github.com/jenkinsci/job-dsl-plugin/pull/1067))
+  * Enhanced support for
+    [Matrix Authorization Strategy Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Matrix+Authorization+Strategy+Plugin)
+    ([#1066](https://github.com/jenkinsci/job-dsl-plugin/pull/1066))
+  * Enhanced support for the
+    [GitHub Branch Source Plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+Branch+Source+Plugin)
+    ([#1043](https://github.com/jenkinsci/job-dsl-plugin/pull/1043))
+  * Enhanced support for the [Build Pipeline Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Build+Pipeline+Plugin)
+    ([JENKINS-46332](https://issues.jenkins-ci.org/browse/JENKINS-46332))
+  * Enhanced support for the [Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin)
+    ([#1074](https://github.com/jenkinsci/job-dsl-plugin/pull/1074))
+  * Allow passing custom parameters from Pipeline script
+    ([JENKINS-44128](https://issues.jenkins-ci.org/browse/JENKINS-44128))
+  * Fixed problem with redundant paths
+    ([JENKINS-46932](https://issues.jenkins-ci.org/browse/JENKINS-46932))
+  * Support for the older versions of the
+    [Notification Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Notification+Plugin) is deprecated, see
+    [Migration](Migration#migrating-to-166)
+  * Support for the [Cucumber Reports Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Cucumber+Reports+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-166)
+  * Removed anything that has been deprecated in 1.59, see [Migration](Migration#migrating-to-159)
 * 1.65 (September 07 2017)
   * Enhanced support for the [Pipeline Plugin](https://github.com/jenkinsci/pipeline-plugin)
     ([JENKINS-46463](https://issues.jenkins-ci.org/browse/JENKINS-46463))

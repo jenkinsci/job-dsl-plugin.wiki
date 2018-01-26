@@ -28,6 +28,21 @@ scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Suppo
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.67 (January 26 2018)
+  * Allow import of Groovy code from the workspace when script security sandbox is enabled
+    ([#1078](https://github.com/jenkinsci/job-dsl-plugin/pull/1078))
+  * Fixed support for [[Automatically Generated DSL]] when using script security sandbox
+    ([JENKINS-47560](https://issues.jenkins-ci.org/browse/JENKINS-47560))
+  * Enhanced support for the [Groovy Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+plugin)
+    ([JENKINS-44256](https://issues.jenkins-ci.org/browse/JENKINS-44256))
+  * Enhanced support for the
+    [Pipeline Multibranch Plugin](https://wiki.jenkins.io/display/JENKINS/Pipeline+Multibranch+Plugin)
+    ([#1079](https://github.com/jenkinsci/job-dsl-plugin/pull/1079))
+  * Fixed compatibility with Jenkins Remoting whitelist
+    ([JENKINS-49175](https://issues.jenkins-ci.org/browse/JENKINS-49175))
+  * Support for the older versions of the [Groovy Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Groovy+plugin) is
+    deprecated, see [Migration](Migration#migrating-to-167)
+  * Removed anything that has been deprecated in 1.61, see [Migration](Migration#migrating-to-161)
 * 1.66 (October 14 2017)
   * Enhanced support for the [Notification Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Notification+Plugin)
     ([#1067](https://github.com/jenkinsci/job-dsl-plugin/pull/1067))

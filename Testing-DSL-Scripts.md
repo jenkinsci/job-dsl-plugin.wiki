@@ -11,13 +11,13 @@ root of the same source code repository as the Job DSL scripts.
 The build script assumes that the Job DSL scripts are located in a sub-directory called `jobs`. The `jobDslVersion` and
 `jenkinsVersion` settings should match the versions running in the target installation. The dependencies listed as
 `testPlugins` are Jenkins plugins that will be installed in the emulated Jenkins instance so that they are available
-when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] or [[Automatically Generated DSL]].
+when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] or [[Dynamic DSL]].
 
     apply plugin: 'groovy'
 
     ext {
-        jobDslVersion = '1.67'
-        jenkinsVersion = '2.19'
+        jobDslVersion = '1.68'
+        jenkinsVersion = '2.73'
     }
 
     sourceSets {
@@ -46,12 +46,11 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
     }
 
     dependencies {
-        testCompile 'org.spockframework:spock-core:0.7-groovy-1.8'
+        testCompile 'org.spockframework:spock-core:1.0-groovy-2.4'
 
         // Jenkins test harness dependencies
-        testCompile 'org.jenkins-ci.main:jenkins-test-harness:2.8'
+        testCompile 'org.jenkins-ci.main:jenkins-test-harness:2.33'
         testCompile "org.jenkins-ci.main:jenkins-war:${jenkinsVersion}"
-        testCompile "org.jenkins-ci.main:jenkins-war:${jenkinsVersion}:war-for-test@jar"
 
         // Job DSL plugin including plugin dependencies
         testCompile "org.jenkins-ci.plugins:job-dsl:${jobDslVersion}"

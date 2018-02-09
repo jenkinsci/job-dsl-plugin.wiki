@@ -1,3 +1,121 @@
+## Migrating to 1.68
+
+### Pipeline Script From SCM
+
+The default script path for Pipeline `cpsScm` context changed from `JenkinsFile` to `Jenkinsfile` as `Jenkinsfile` is
+more conventional.
+
+The following example shows how to migrate DSL scripts to keep the old behaviour.
+
+DSL prior to 1.68
+```
+pipelineJob('example') {
+    definition {
+        cpsScm {
+            scm {
+                git('https://github.com/jenkinsci/job-dsl-plugin.git')
+            }
+        }
+    }
+}
+```
+
+DSL since 1.68
+```
+pipelineJob('example') {
+    definition {
+        cpsScm {
+            scm {
+                git('https://github.com/jenkinsci/job-dsl-plugin.git')
+                scriptPath('JenkinsFile')
+            }
+        }
+    }
+}
+```
+
+### Email Extension Recipient List
+
+The default value of the `sendTo` recipient list of the
+[Email Extension Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Email-ext+plugin) has been changed from
+`recipientList()` to an empty list.
+
+The following example shows how to migrate DSL scripts to keep the old behaviour.
+
+DSL prior to 1.68
+```
+job('example') {
+    publishers {
+        extendedEmail {
+            triggers {
+                failure {
+                }
+            }
+        }
+    }
+}
+```
+
+DSL since 1.68
+```
+job('example') {
+    publishers {
+        extendedEmail {
+            triggers {
+                failure {
+                    sendTo {
+                        recipientList()
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+### Gradle Plugin
+
+Support for versions older than 1.28 of the [Gradle Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Gradle+Plugin)
+is [[deprecated|Deprecation-Policy]] and will be removed.
+
+When using version 1.27 or later of the Gradle plugin, the generated configuration changed in Job DSL 1.68. The
+`passAsProperties` option is deprecated and has been replaced by `passAllAsSystemProperties` and
+`passAllAsProjectProperties`. The following example shows how to migrate DSL scripts to keep the old behaviour.
+
+DSL prior to 1.68
+```
+job('example') {
+    steps {
+        gradle {
+            passAsProperties(false)
+        }
+        gradle {
+            passAsProperties(true)
+        }
+    }
+}
+```
+
+DSL since 1.68
+```
+job('example') {
+    steps {
+        gradle {
+            passAllAsSystemProperties()
+        }
+        gradle {
+            passAllAsProjectProperties()
+        }
+    }
+}
+```
+
+### Pipeline Groovy Plugin
+
+Support for versions older than 2.29 of the
+[Pipeline Groovy Plugin](https://wiki.jenkins.io/display/JENKINS/Pipeline+Groovy+Plugin) is
+[[deprecated|Deprecation-Policy]] and will be removed.
+
 ## Migrating to 1.67
 
 ### Groovy Plugin
@@ -16,7 +134,7 @@ Support for versions older than 1.12 of the
 ### Cucumber Reports Plugin
 
 Support for the [Cucumber Reports Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Cucumber+Reports+Plugin) is
-[[deprecated|Deprecation-Policy]] and will be removed. Use the syntax provided by the [[Automatically Generated DSL]]
+[[deprecated|Deprecation-Policy]] and will be removed. Use the syntax provided by the [[Dynamic DSL]]
 instead.
 
 DSL prior to 1.66
@@ -95,12 +213,6 @@ The [Active Choices Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Active+C
 Update Center due to [Security Vulnerabilities](https://jenkins.io/security/advisory/2017-04-10/). As a consequence the
 DSL support is [[deprecated|Deprecation-Policy]] and will be removed.
 
-### PostBuildScript Plugin
-
-The [PostBuildScript Plugin](https://wiki.jenkins-ci.org/display/JENKINS/PostBuildScript+Plugin) has been removed from
-the Update Center due to [Security Vulnerabilities](https://jenkins.io/security/advisory/2017-04-10/). As a consequence
-the DSL support is [[deprecated|Deprecation-Policy]] and will be removed.
-
 ### ArtifactDeployer Plugin
 
 The [ArtifactDeployer Plugin](https://wiki.jenkins-ci.org/display/JENKINS/ArtifactDeployer+Plugin) has been removed from
@@ -160,7 +272,7 @@ See [[Script Security]] for details.
 ### Mattermost
 
 Support for the [Mattermost Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Mattermost+Plugin) is
-[deprecated|Deprecation-Policy]] and will be removed. Use the syntax provided by the [[Automatically Generated DSL]]
+[deprecated|Deprecation-Policy]] and will be removed. Use the syntax provided by the [[Dynamic DSL]]
 instead.
 
 DSL prior to 1.59
@@ -422,7 +534,7 @@ instead.
 ### S3
 
 Support for the [S3 Plugin](https://wiki.jenkins-ci.org/display/JENKINS/S3+Plugin) is [deprecated|Deprecation-Policy]]
-and will be removed. Use the syntax provided by the [[Automatically Generated DSL]] instead.
+and will be removed. Use the syntax provided by the [[Dynamic DSL]] instead.
 
 DSL prior to 1.54
 ```groovy
@@ -574,7 +686,7 @@ and will be removed.
 ### Rundeck
 
 Support for the [RunDeck Plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin) is
-[deprecated|Deprecation-Policy]] and will be removed. Use the syntax provided by the [[Automatically Generated DSL]]
+[deprecated|Deprecation-Policy]] and will be removed. Use the syntax provided by the [[Dynamic DSL]]
 instead.
 
 DSL prior to 1.52
@@ -783,7 +895,7 @@ Support for versions older than 1.2 of the [Gitlab Plugin](https://wiki.jenkins-
 
 Support for the [Slack Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Slack+Plugin) is
 [[deprecated|Deprecation-Policy]] because it is incompatible with newer versions of that plugin. It has been replaced by
-the [[Automatically Generated DSL]].
+the [[Dynamic DSL]].
 
 DSL prior to 1.47
 ```groovy
@@ -832,7 +944,7 @@ job('example') {
 
 Support for the [HipChat Plugin](https://wiki.jenkins-ci.org/display/JENKINS/HipChat+Plugin) is
 [[deprecated|Deprecation-Policy]] because it is incompatible with newer versions of that plugin. It has been replaced by
-the [[Automatically Generated DSL]].
+the [[Dynamic DSL]].
 
 DSL prior to 1.47
 ```groovy

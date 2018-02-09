@@ -45,7 +45,7 @@ installation.
     }
 
     dependencies {
-        compile 'org.jenkins-ci.plugins:job-dsl-core:1.67'
+        compile 'org.jenkins-ci.plugins:job-dsl-core:1.68'
     }
 
 In this example, the GroovyDSL script from above must be stored in `src/main/resources/idea.gdsl`.
@@ -53,4 +53,4 @@ In this example, the GroovyDSL script from above must be stored in `src/main/res
 For a complete example, have a look at [Job DSL Gradle Example](https://github.com/sheehan/job-dsl-gradle-example) or
 [Job DSL Sample](https://github.com/unguiculus/job-dsl-sample).
 
-IDE Support is currently not available for the [[Automatically Generated DSL]] or [[The Configure Block]].
+IDE Support is currently not available for the [[Dynamic DSL]] or [[The Configure Block]].

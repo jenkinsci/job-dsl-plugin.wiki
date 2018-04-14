@@ -28,6 +28,33 @@ scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Suppo
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.69 (April 14 2018)
+  * Delete and re-create view if type changes
+    ([JENKINS-49696](https://issues.jenkins-ci.org/browse/JENKINS-49696))
+  * Fixed problem when setting primary view for a folder
+    ([JENKINS-48288](https://issues.jenkins-ci.org/browse/JENKINS-48288))
+  * Fixed problem with embedded API viewer
+    ([JENKINS-50411](https://issues.jenkins-ci.org/browse/JENKINS-50411))
+  * Fixed problem with
+    [Pipeline Multibranch Plugin](https://wiki.jenkins.io/display/JENKINS/Pipeline+Multibranch+Plugin)
+    ([JENKINS-50119](https://issues.jenkins-ci.org/browse/JENKINS-50119))
+  * Fixed anonymous class warning
+    ([JENKINS-50750](https://issues.jenkins-ci.org/browse/JENKINS-50750))
+  * Support for older versions of the
+    [CloudBees Folders Plugin](https://wiki.jenkins-ci.org/display/JENKINS/CloudBees+Folders+Plugin) is deprecated, see
+    [Migration](Migration#migrating-to-169)
+  * Support for older versions of the
+    [Pipeline Multibranch Plugin](https://wiki.jenkins.io/display/JENKINS/Pipeline+Multibranch+Plugin) is deprecated,
+    see [Migration](Migration#migrating-to-169)
+  * Support for older versions of the [Branch API Plugin](https://wiki.jenkins.io/display/JENKINS/Branch+API+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-169)
+  * Support for setting the primary view in `multibranchPipelineJob` and `organizationFolder` is deprecated,
+    see [Migration](Migration#migrating-to-169)
+  * Support for the [Perforce Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Perforce+Plugin) is
+    deprecated, see [Migration](Migration#migrating-to-169)
+  * Provide license information
+    ([JENKINS-36753](https://issues.jenkins-ci.org/browse/JENKINS-36753))
+  * Removed anything that has been deprecated in 1.66, see [Migration](Migration#migrating-to-166)
 * 1.68 (February 09 2018)
   * Increased the minimum supported Java version to JDK 8
   * Increased the minimum supported Jenkins version to 2.73

@@ -28,6 +28,16 @@ scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Suppo
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.72 (March 06 2019)
+  * Increased the minimum supported Jenkins version to 2.121
+  * Replaced built-in support for periodic folder trigger, see [Migration](Migration#migrating-to-172)
+    ([JENKINS-55429](https://issues.jenkins-ci.org/browse/JENKINS-55429))
+  * Fixed Groovy sandbox bypass via constructor invocation
+    ([SECURITY-1342](https://issues.jenkins-ci.org/browse/SECURITY-1342))
+  * Removed anything that has been deprecated in 1.70, see [Migration](Migration#migrating-to-170)
+  * Removed anything that has been deprecated in 1.69, see [Migration](Migration#migrating-to-169)
+  * Removed anything that has been deprecated in 1.68, see [Migration](Migration#migrating-to-168)
+  * Removed anything that has been deprecated in 1.67, see [Migration](Migration#migrating-to-167)
 * 1.71 (January 05 2019)
   * Log path of script file
     ([JENKINS-52550](https://issues.jenkins-ci.org/browse/JENKINS-52550))

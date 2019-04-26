@@ -13,6 +13,10 @@ Highly recommended starting point is [[the tutorial|Tutorial - Using the Jenkins
 Once you know how to create a "seed" job from the tutorial, start looking at the [[real world examples|Real World Examples]] for examples to steal from.
 After you get familiar with some of the commands, try them out at the [Job DSL Playground](http://job-dsl.herokuapp.com/).
 
+Instead of creating a seed job manually, the
+[Configuration as Code plugin](https://github.com/jenkinsci/configuration-as-code-plugin/) can be used to execute Job
+DSL scripts. See [[JCasC]] for details.
+
 Job DSL provides a secure environment for executing DSL scripts. See [[Script Security]] for details.
 
 Not all of the 1000+ Jenkins plugins are supported by the built-in DSL. If the
@@ -28,6 +32,17 @@ scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Suppo
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.73 (April 26 2019)
+  * Support job creation in [Configuration as Code](https://github.com/jenkinsci/configuration-as-code-plugin/)
+    ([#1173](https://github.com/jenkinsci/job-dsl-plugin/pull/1173))
+  * Added option to fail seed job if an item is managed by another seed job
+    ([#1147](https://github.com/jenkinsci/job-dsl-plugin/pull/1147))
+  * Fixed line detection for JDK 9+
+    ([JENKINS-54942](https://issues.jenkins-ci.org/browse/JENKINS-54942))
+  * Fixed name of "all" view
+    ([JENKINS-56505](https://issues.jenkins-ci.org/browse/JENKINS-56505))
+  * Fixed support for the [Description Setter Plugin](https://plugins.jenkins.io/description-setter)
+    ([#1162](https://github.com/jenkinsci/job-dsl-plugin/pull/1162))
 * 1.72 (March 06 2019)
   * Increased the minimum supported Jenkins version to 2.121
   * Replaced built-in support for periodic folder trigger, see [Migration](Migration#migrating-to-172)

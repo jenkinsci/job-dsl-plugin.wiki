@@ -32,6 +32,19 @@ scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Suppo
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* 1.75 (August 12 2019)
+  * Added documentation about mandatory identifier in multi-branch Pipeline job branch sources, the identifier will no
+    longer be generated and must be set to a constant and unique value, see [Migration](Migration#migrating-to-175)
+    ([JENKINS-43693](https://issues.jenkins-ci.org/browse/JENKINS-43693))
+  * Enhanced support for the [Branch API Plugin](https://plugins.jenkins.io/branch-api)
+    ([JENKINS-54877](https://issues.jenkins-ci.org/browse/JENKINS-54877))
+  * Fixed problem with API viewer
+    ([JENKINS-51202](https://issues.jenkins-ci.org/browse/JENKINS-51202))
+  * Fixed [[Dynamic DSL]] problem
+    ([JENKINS-57817](https://issues.jenkins-ci.org/browse/JENKINS-57817))
+  * Fixed problems when using multiple Job DSL steps in a single seed job
+    ([JENKINS-29784](https://issues.jenkins-ci.org/browse/JENKINS-29784),
+    [JENKINS-44142](https://issues.jenkins-ci.org/browse/JENKINS-44142))
 * 1.74 (May 01 2019)
   * Fixed [Configuration as Code](https://github.com/jenkinsci/configuration-as-code-plugin/) extension
     ([JENKINS-57218](https://issues.jenkins-ci.org/browse/JENKINS-57218))
@@ -1397,7 +1410,7 @@ Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins
   * p4(viewspec, user, password, closure)
 * 1.3
   * Support for Node as argument to div(), meaning that more complex structures can be used in div statements.
-  * multiscm(closure) - Supoprt multi-scm plugin, alternative to scm tag to allow multiple SCMs
+  * multiscm(closure) - Support multi-scm plugin, alternative to scm tag to allow multiple SCMs
 * 1.2
   * permissionAll(String userName) - Add all available permissions for a user
 * 1.1

@@ -3,8 +3,8 @@ When you get a little bit expert in your usage of the Job DSL and Plugin, you mi
 # Run a DSL Script locally
 Before you push a new DSL script to Jenkins, it's helpful to run it locally and eyeball the resulting XML. To do this follow these steps:
 
-    curl -O https://repo.jenkins-ci.org/public/org/jenkins-ci/plugins/job-dsl-core/1.74/job-dsl-core-1.74-standalone.jar
-    java -jar job-dsl-core-1.74-standalone.jar sample.dsl.groovy
+    curl -O https://repo.jenkins-ci.org/public/org/jenkins-ci/plugins/job-dsl-core/1.75/job-dsl-core-1.75-standalone.jar
+    java -jar job-dsl-core-1.75-standalone.jar sample.dsl.groovy
 
 Replace the version number with the version of Job DSL that's installed in Jenkins to get comparable results. If you
 already have downloaded the JAR then you can ignore step 1.
@@ -15,7 +15,7 @@ By default the current directory is added to the classpath to be able to import 
 scripts, the classpath differs compared to running in Jenkins where the DSL script's directory is added to the
 classpath. Add the `-j` command line option to use the same behavior as when running in Jenkins:
 
-    java -jar job-dsl-core-1.74-standalone.jar -j sample.dsl.groovy
+    java -jar job-dsl-core-1.75-standalone.jar -j sample.dsl.groovy
 
 # Generate a Job config.xml without having to fire up Jenkins
 1. Add some job dsl content to a file, say job.dsl
@@ -101,7 +101,7 @@ dependencies this can be achieved by using the _Artifact Resolver_ build step of
 _Process Job DSLs_ build step. For more complex setups, an extra [Gradle](http://www.gradle.org/) build step
 ([Gradle Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Gradle+Plugin)) can be used.
 
-For example, to use [Koshuke's GitHub API](http://github-api.kohsuke.org/), the following `build.gradle` will copy all
+For example, to use [Kohsuke's GitHub API](http://github-api.kohsuke.org/), the following `build.gradle` will copy all
 necessary libraries to a `lib` directory:
 
 ```groovy

@@ -3,8 +3,8 @@ When you get a little bit expert in your usage of the Job DSL and Plugin, you mi
 # Run a DSL Script locally
 Before you push a new DSL script to Jenkins, it's helpful to run it locally and eyeball the resulting XML. To do this follow these steps:
 
-    curl -O https://repo.jenkins-ci.org/public/org/jenkins-ci/plugins/job-dsl-core/1.75/job-dsl-core-1.75-standalone.jar
-    java -jar job-dsl-core-1.75-standalone.jar sample.dsl.groovy
+    curl -O https://repo.jenkins-ci.org/public/org/jenkins-ci/plugins/job-dsl-core/1.76/job-dsl-core-1.76-standalone.jar
+    java -jar job-dsl-core-1.76-standalone.jar sample.dsl.groovy
 
 Replace the version number with the version of Job DSL that's installed in Jenkins to get comparable results. If you
 already have downloaded the JAR then you can ignore step 1.
@@ -15,7 +15,7 @@ By default the current directory is added to the classpath to be able to import 
 scripts, the classpath differs compared to running in Jenkins where the DSL script's directory is added to the
 classpath. Add the `-j` command line option to use the same behavior as when running in Jenkins:
 
-    java -jar job-dsl-core-1.75-standalone.jar -j sample.dsl.groovy
+    java -jar job-dsl-core-1.76-standalone.jar -j sample.dsl.groovy
 
 # Generate a Job config.xml without having to fire up Jenkins
 1. Add some job dsl content to a file, say job.dsl
@@ -238,3 +238,8 @@ Options:
 * `sandbox`: optional, defaults to `false`, if `false` the DSL script needs to be approved by an administrator; set to
              `true` to run the DSL scripts in a sandbox with limited abilities (see [[Script Security]]); this option
               will be ignored when script security for Job DSL is disabled on the "Configure Global Security" page
+
+> ⚠ **Note**: when using multiple Job DSL build steps in a single pipeline, set `removedJobAction`, `removedViewAction`
+> or `removedConfigFilesAction` to `DELETE` (or `DISABLE`) only for the last Job DSL build step. Otherwise jobs, views
+> or config files may be deleted and re-created (or disabled and re-enabled) and you may loose the job history of
+> generated jobs. See [JENKINS-44142](https://issues.jenkins-ci.org/browse/JENKINS-44142) for details.

@@ -16,7 +16,7 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
     apply plugin: 'groovy'
 
     ext {
-        jobDslVersion = '1.75'
+        jobDslVersion = '1.76'
         jenkinsVersion = '2.121'
     }
 
@@ -55,7 +55,8 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
         // Job DSL plugin including plugin dependencies
         testCompile "org.jenkins-ci.plugins:job-dsl:${jobDslVersion}"
         testCompile "org.jenkins-ci.plugins:job-dsl:${jobDslVersion}@jar"
-        testCompile 'org.jenkins-ci.plugins:structs:1.6@jar'
+        testCompile 'org.jenkins-ci.plugins:structs:1.19@jar'
+        testCompile 'org.jenkins-ci.plugins:script-security:1.54@jar'
 
         // plugins to install in test instance
         testPlugins 'org.jenkins-ci.plugins:ghprb:1.31.4'
@@ -90,6 +91,7 @@ The content of the following code block must be saved in a file called `src/test
 The test specification will locate all Job DSL scripts within the `jobs` directory and create a test for each file.
 The test will then run each script file to check the script for problems.
 
+    import groovy.util.FileNameFinder
     import javaposse.jobdsl.dsl.DslScriptLoader
     import javaposse.jobdsl.plugin.JenkinsJobManagement
     import org.junit.ClassRule
@@ -115,17 +117,7 @@ The test will then run each script file to check the script for problems.
             noExceptionThrown()
 
             where:
-            file << jobFiles
-        }
-
-        static List<File> getJobFiles() {
-            List<File> files = []
-            new File('jobs').eachFileRecurse {
-                if (it.name.endsWith('.groovy')) {
-                    files << it
-                }
-            }
-            files
+            file << new FileNameFinder().getFileNames('jobs', '**/*.groovy').collect { new File(it) }
         }
     }
 

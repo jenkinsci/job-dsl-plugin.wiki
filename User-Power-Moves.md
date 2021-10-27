@@ -3,8 +3,8 @@ When you get a little bit expert in your usage of the Job DSL and Plugin, you mi
 # Run a DSL Script locally
 Before you push a new DSL script to Jenkins, it's helpful to run it locally and eyeball the resulting XML. To do this follow these steps:
 
-    curl -O https://repo.jenkins-ci.org/public/org/jenkins-ci/plugins/job-dsl-core/1.77/job-dsl-core-1.77-standalone.jar
-    java -jar job-dsl-core-1.77-standalone.jar sample.dsl.groovy
+    curl -O https://repo.jenkins-ci.org/public/org/jenkins-ci/plugins/job-dsl-core/@version@/job-dsl-core-@version@-standalone.jar
+    java -jar job-dsl-core-@version@-standalone.jar sample.dsl.groovy
 
 Replace the version number with the version of Job DSL that's installed in Jenkins to get comparable results. If you
 already have downloaded the JAR then you can ignore step 1.
@@ -15,7 +15,7 @@ By default the current directory is added to the classpath to be able to import 
 scripts, the classpath differs compared to running in Jenkins where the DSL script's directory is added to the
 classpath. Add the `-j` command line option to use the same behavior as when running in Jenkins:
 
-    java -jar job-dsl-core-1.77-standalone.jar -j sample.dsl.groovy
+    java -jar job-dsl-core-@version@-standalone.jar -j sample.dsl.groovy
 
 # Generate a Job config.xml without having to fire up Jenkins
 1. Add some job dsl content to a file, say job.dsl
@@ -64,7 +64,7 @@ Build parameters are exposed as environment variables in Jenkins. A seed job bui
 `FOO` variable in the DSL scripts. See the section about environment variables above.
 
 # Reading Files from your Job Workspace
-The job you create could be running on a slave, while the plugin runs on the master. Which means you shouldn't directly reference files on filesystem, since we're in a distributed system. The good news is that we added a method to help with this. See the docs for "Reading Files from Workspace" on https://github.com/jenkinsci/job-dsl-plugin/wiki/Job-DSL-Commands
+The job you create could be running on Jenkins agent, while the plugin runs on Jenkins master. Which means you shouldn't directly reference files on filesystem, since we're in a distributed system. The good news is that we added a method to help with this. See the docs for "Reading Files from Workspace" on https://github.com/jenkinsci/job-dsl-plugin/wiki/Job-DSL-Commands
 
 [Original  discussion on the newsgroup](https://groups.google.com/forum/#!msg/job-dsl-plugin/wjrHEI7BLx8/zxW7j7xcWOcJ)
 

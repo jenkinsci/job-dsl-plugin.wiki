@@ -13,7 +13,7 @@ The first security system is to allow any kind of script to be run, but only wit
 approval. There is a globally maintained list of approved scripts which are judged to not perform any malicious actions.
 
 When an administrator saves the seed job, any DSL scripts it contains are automatically added to the approved list. They
-are ready to run with no further intervention. (“Saving�? usually means from the web UI, but could also mean uploading a
+are ready to run with no further intervention. (“Saving” usually means from the web UI, but could also mean uploading a
 new XML configuration via REST or CLI.)
 
 When a non-administrator saves a seed job, a check is done whether any contained scripts have been edited from an
@@ -52,7 +52,7 @@ a list of pending operation approvals. If _Approve_ is clicked next to the signa
 added to the whitelist and available for sandboxed scripts.
 
 Most signatures be of the form `method class.Name methodName arg1Type arg2Type…`, indicating a Java method call with a
-specific “receiver�? class (`this`), method name, and list of argument (or parameter) types. (The most general signature
+specific “receiver” class (`this`), method name, and list of argument (or parameter) types. (The most general signature
 of an attempted method call will be offered for approval, even when the actual object it was to be called on was of a
 more specific type overriding that method.) You may also see `staticMethod` for static (class) methods, `new` for
 constructors, and `field` for field accesses (get or set).

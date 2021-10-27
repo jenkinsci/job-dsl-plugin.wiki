@@ -7,9 +7,9 @@ which enables IDE support for custom Groovy DSLs. To configure support for the J
 following content must be available on the classpath along with the `job-dsl-core` library.
 
     // enable DSL support in IDEA, see https://confluence.jetbrains.com/display/GRVY/Scripting+IDE+for+DSL+awareness
-    
+
     def jobPath = /.*\/jobs\/.*\.groovy/
-    
+
     def ctx = context(pathRegexp: jobPath)
     contributor(ctx, {
         delegatesTo(findClass('javaposse.jobdsl.dsl.DslFactory'))
@@ -45,7 +45,7 @@ installation.
     }
 
     dependencies {
-        compile 'org.jenkins-ci.plugins:job-dsl-core:1.77'
+        compile 'org.jenkins-ci.plugins:job-dsl-core:@version@'
     }
 
 In this example, the GroovyDSL script from above must be stored in `src/main/resources/idea.gdsl`.

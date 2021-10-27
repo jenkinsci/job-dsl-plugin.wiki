@@ -32,6 +32,9 @@ scripts, including [[tests for DSL scripts|Testing DSL Scripts]] and [[IDE Suppo
 Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins-ci.org/issues/?filter=15140).
 
 ## Release Notes
+* Unreleased
+* 1.78 (October 27 2021)
+  * Don't destroy credentials when re-creating folders ([JENKINS-44681](https://issues.jenkins.io/browse/JENKINS-44681))
 * 1.77 (March 11 2020)
   * Increased the minimum supported Jenkins version to 2.164
   * Improved support for views

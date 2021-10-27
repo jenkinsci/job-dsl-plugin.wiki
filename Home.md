@@ -35,6 +35,18 @@ Browse the Jenkins issue tracker to see any [open issues](https://issues.jenkins
 * Unreleased
 * 1.78 (October 27 2021)
   * Don't destroy credentials when re-creating folders ([JENKINS-44681](https://issues.jenkins.io/browse/JENKINS-44681))
+  * Close all streams that are passed into `userContent`
+  * Increased the minimum supported Jenkins version to 2.176
+  * Enhanced support for [Subversion Plugin](https://plugins.jenkins.io/subversion)
+    ([JENKINS-58575](https://issues.jenkins-ci.org/browse/JENKINS-58575))
+  * Fixed a problem with case sensitivity of item names
+    ([JENKINS-63056](https://issues.jenkins-ci.org/browse/JENKINS-63056))
+  * Improved documentation
+    ([JENKINS-42816](https://issues.jenkins-ci.org/browse/JENKINS-42816),
+    [JENKINS-61463](https://issues.jenkins-ci.org/browse/JENKINS-61463),
+    [#1231](https://github.com/jenkinsci/job-dsl-plugin/pull/1231))
+  * Removed anything that has been deprecated in 1.76, see [Migration](Migration#migrating-to-176)
+  * Removed anything that has been deprecated in 1.72, see [Migration](Migration#migrating-to-172)
 * 1.77 (March 11 2020)
   * Increased the minimum supported Jenkins version to 2.164
   * Improved support for views

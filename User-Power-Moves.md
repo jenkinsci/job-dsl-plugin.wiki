@@ -3,8 +3,8 @@ When you get a little bit expert in your usage of the Job DSL and Plugin, you mi
 # Run a DSL Script locally
 Before you push a new DSL script to Jenkins, it's helpful to run it locally and eyeball the resulting XML. To do this follow these steps:
 
-    curl -O https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/job-dsl-core/1.81.1/job-dsl-core-1.81.1-jar-with-dependencies.jar
-    java -jar job-dsl-core-1.81.1-jar-with-dependencies.jar sample.dsl.groovy
+    curl -O https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/job-dsl-core/1.82/job-dsl-core-1.82-jar-with-dependencies.jar
+    java -jar job-dsl-core-1.82-jar-with-dependencies.jar sample.dsl.groovy
 
 Replace the version number with the version of Job DSL that's installed in Jenkins to get comparable results. If you
 already have downloaded the JAR then you can ignore step 1.
@@ -15,7 +15,7 @@ By default the current directory is added to the classpath to be able to import 
 scripts, the classpath differs compared to running in Jenkins where the DSL script's directory is added to the
 classpath. Add the `-j` command line option to use the same behavior as when running in Jenkins:
 
-    java -jar job-dsl-core-1.81.1-jar-with-dependencies.jar -j sample.dsl.groovy
+    java -jar job-dsl-core-1.82-jar-with-dependencies.jar -j sample.dsl.groovy
 
 # Access the Jenkins Environment Variables
 To access the Jenkins Environment variables (such as BUILD_NUMBER) from within DSL scripts just wrap them in '${}'. E.g.:

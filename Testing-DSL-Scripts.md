@@ -17,7 +17,7 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
 
     ext {
         jobDslVersion = '1.82'
-        jenkinsVersion = '2.361.4'
+        jenkinsVersion = '2.387.1'
     }
 
     sourceSets {

@@ -3,8 +3,8 @@ When you get a little bit expert in your usage of the Job DSL and Plugin, you mi
 # Run a DSL Script locally
 Before you push a new DSL script to Jenkins, it's helpful to run it locally and eyeball the resulting XML. To do this follow these steps:
 
-    curl -O https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/job-dsl-core/1.93/job-dsl-core-1.93-jar-with-dependencies.jar
-    java -jar job-dsl-core-1.93-jar-with-dependencies.jar sample.dsl.groovy
+    curl -O https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/job-dsl-core/3654.vdf58f53e2d15/job-dsl-core-3654.vdf58f53e2d15-jar-with-dependencies.jar
+    java -jar job-dsl-core-3654.vdf58f53e2d15-jar-with-dependencies.jar sample.dsl.groovy
 
 Replace the version number with the version of Job DSL that's installed in Jenkins to get comparable results. If you
 already have downloaded the JAR then you can ignore step 1.
@@ -15,7 +15,7 @@ By default the current directory is added to the classpath to be able to import 
 scripts, the classpath differs compared to running in Jenkins where the DSL script's directory is added to the
 classpath. Add the `-j` command line option to use the same behavior as when running in Jenkins:
 
-    java -jar job-dsl-core-1.93-jar-with-dependencies.jar -j sample.dsl.groovy
+    java -jar job-dsl-core-3654.vdf58f53e2d15-jar-with-dependencies.jar -j sample.dsl.groovy
 
 # Access the Jenkins Environment Variables
 To access the Jenkins Environment variables (such as BUILD_NUMBER) from within DSL scripts just wrap them in '${}'. E.g.:
@@ -88,9 +88,9 @@ scm {
 Libraries can be used in a Job DSL script by adding them to the _Additional classpath_ option in the _Process Job DSLs_
 build step. The library's JAR files must be available in the workspace of the seed job. For libraries without transitive
 dependencies this can be achieved by using the _Artifact Resolver_ build step of the
-[Repository Connector Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Repository+Connector+Plugin) prior to the
+[Repository Connector Plugin](https://plugins.jenkins.io/repository-connector/) prior to the
 _Process Job DSLs_ build step. For more complex setups, an extra [Gradle](http://www.gradle.org/) build step
-([Gradle Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Gradle+Plugin)) can be used.
+([Gradle Plugin](https://plugins.jenkins.io/gradle/)) can be used.
 
 For example, to use [Kohsuke's GitHub API](http://github-api.kohsuke.org/), the following `build.gradle` will copy all
 necessary libraries to a `lib` directory:
@@ -233,4 +233,4 @@ Options:
 > ⚠ **Note**: when using multiple Job DSL build steps in a single pipeline, set `removedJobAction`, `removedViewAction`
 > or `removedConfigFilesAction` to `DELETE` (or `DISABLE`) only for the last Job DSL build step. Otherwise jobs, views
 > or config files may be deleted and re-created (or disabled and re-enabled) and you may loose the job history of
-> generated jobs. See [JENKINS-44142](https://issues.jenkins-ci.org/browse/JENKINS-44142) for details.
+> generated jobs. See [JENKINS-44142](https://issue-redirect.jenkins.io/browse/JENKINS-44142) for details.

@@ -20,7 +20,7 @@ Maven:
             <dependency>
                 <groupId>org.jenkins-ci.plugins</groupId>
                 <artifactId>job-dsl</artifactId>
-                <version>1.93</version>
+                <version>3654.vdf58f53e2d15</version>
                 <optional>true</optional>
             </dependency>
             ...
@@ -33,7 +33,7 @@ Gradle:
     ...
     dependencies {
         ...
-        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:1.93@jar'
+        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:3654.vdf58f53e2d15@jar'
         ...
     }
     ...
@@ -249,4 +249,4 @@ configuration can be changed at Manage Jenkins > System Log, e.g. by adding a ne
 
 The following plugins implement the extension point and serve as examples:
 
-* [JGiven Plugin](https://wiki.jenkins-ci.org/display/JENKINS/JGiven+Plugin)
+* [JGiven Plugin](https://plugins.jenkins.io/jgiven/)

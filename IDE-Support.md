@@ -45,7 +45,7 @@ installation.
     }
 
     dependencies {
-        compile 'org.jenkins-ci.plugins:job-dsl-core:3763.v4f95c877a_d45'
+        compile 'org.jenkins-ci.plugins:job-dsl-core:3765.v807e5d7e0b_96'
     }
 
 In this example, the GroovyDSL script from above must be stored in `src/main/resources/idea.gdsl`.

@@ -20,7 +20,7 @@ Maven:
             <dependency>
                 <groupId>org.jenkins-ci.plugins</groupId>
                 <artifactId>job-dsl</artifactId>
-                <version>3769.v773522c3e505</version>
+                <version>3772.v5f87da_c3620a_</version>
                 <optional>true</optional>
             </dependency>
             ...
@@ -33,7 +33,7 @@ Gradle:
     ...
     dependencies {
         ...
-        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:3769.v773522c3e505@jar'
+        optionalJenkinsPlugins 'org.jenkins-ci.plugins:job-dsl:3772.v5f87da_c3620a_@jar'
         ...
     }
     ...

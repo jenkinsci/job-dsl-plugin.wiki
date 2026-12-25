@@ -16,7 +16,7 @@ when running the DSL scripts, e.g. for testing [[extensions|Extending the DSL]] 
     apply plugin: 'groovy'
 
     ext {
-        jobDslVersion = '3769.v773522c3e505'
+        jobDslVersion = '3772.v5f87da_c3620a_'
         jenkinsVersion = '2.479.3'
     }
 

@@ -3,8 +3,8 @@ When you get a little bit expert in your usage of the Job DSL and Plugin, you mi
 # Run a DSL Script locally
 Before you push a new DSL script to Jenkins, it's helpful to run it locally and eyeball the resulting XML. To do this follow these steps:
 
-    curl -O https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/job-dsl-core/3765.v807e5d7e0b_96/job-dsl-core-3765.v807e5d7e0b_96-jar-with-dependencies.jar
-    java -jar job-dsl-core-3765.v807e5d7e0b_96-jar-with-dependencies.jar sample.dsl.groovy
+    curl -O https://repo.jenkins-ci.org/releases/org/jenkins-ci/plugins/job-dsl-core/3769.v773522c3e505/job-dsl-core-3769.v773522c3e505-jar-with-dependencies.jar
+    java -jar job-dsl-core-3769.v773522c3e505-jar-with-dependencies.jar sample.dsl.groovy
 
 Replace the version number with the version of Job DSL that's installed in Jenkins to get comparable results. If you
 already have downloaded the JAR then you can ignore step 1.
@@ -15,7 +15,51 @@ By default the current directory is added to the classpath to be able to import 
 scripts, the classpath differs compared to running in Jenkins where the DSL script's directory is added to the
 classpath. Add the `-j` command line option to use the same behavior as when running in Jenkins:
 
-    java -jar job-dsl-core-3765.v807e5d7e0b_96-jar-with-dependencies.jar -j sample.dsl.groovy
+    java -jar job-dsl-core-3769.v773522c3e505-jar-with-dependencies.jar -j sample.dsl.groovy
+
+# Create missing jobs at startup
+
+Use [Configuration as Code](JCasC) to create or update jobs whenever Jenkins applies its configuration.
+To create missing jobs at startup and preserve later edits in the UI, use a
+[Groovy init hook](https://www.jenkins.io/doc/book/managing/groovy-hook-scripts/#post-initialization-script-init-hook)
+with the Job DSL plugin.
+
+The hook runs with full access to the controller. Only trusted administrators should be able to change
+the hook, the DSL script and their directories.
+
+Save the following Job DSL script as `$JENKINS_HOME/job-dsl/startup.groovy` on the controller.
+
+```groovy
+freeStyleJob('welcome') {
+    description('Created at Jenkins startup')
+}
+```
+
+Save the hook as `$JENKINS_HOME/init.groovy.d/10-job-dsl.groovy`. Keep the DSL script outside
+`init.groovy.d` so Jenkins does not also run it as a hook.
+
+```groovy
+import javaposse.jobdsl.dsl.ScriptRequest
+import javaposse.jobdsl.plugin.JenkinsDslScriptLoader
+import javaposse.jobdsl.plugin.JenkinsJobManagement
+import jenkins.model.Jenkins
+
+def directory = new File(Jenkins.get().rootDir, 'job-dsl')
+def script = new File(directory, 'startup.groovy')
+def management = new JenkinsJobManagement(System.out, [:], directory)
+management.setFailOnMissingPlugin(true)
+
+def ignoreExisting = true
+def request = new ScriptRequest(script.getText('UTF-8'), directory.toURI().toURL(), ignoreExisting)
+new JenkinsDslScriptLoader(management).runScripts([request])
+```
+
+The hook runs on every startup. With `ignoreExisting` set to `true`, editing the description of
+`welcome` in Jenkins and restarting preserves your edit. Deleting the job and restarting creates it again.
+
+If you build on the [official Jenkins Docker image](https://github.com/jenkinsci/docker#installing-more-tools),
+you can place both files under `/usr/share/jenkins/ref/` in your image. Keep the same `job-dsl/` and
+`init.groovy.d/` subdirectories so the files reach the expected paths in a new Jenkins home.
 
 # Access the Jenkins Environment Variables
 To access the Jenkins Environment variables (such as BUILD_NUMBER) from within DSL scripts just wrap them in '${}'. E.g.:
